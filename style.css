@@ -1,0 +1,168 @@
+/* Layout: a fixed 3D night scene behind the page; each section is one screen
+   and the camera flies through the museum as you scroll. Moon yellow is the only accent. */
+:root {
+  --night: #070B1F;      /* page background */
+  --ink: #EEF0FA;        /* main text */
+  --muted: #A7AED0;      /* secondary text */
+  --moon: #F5C842;       /* accent (the team's moon yellow) */
+  --future: #7FE3FF;     /* used for "souvenir du futur" rooms */
+  --glass: rgba(14, 21, 52, 0.62);
+  --line: rgba(167, 174, 208, 0.22);
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 30%, #121a44 0%, var(--night) 70%) fixed, var(--night);
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
+
+/* ---------- top bar & year counter ---------- */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: calc(env(safe-area-inset-top, 0px) + 1rem) max(20px, env(safe-area-inset-right, 0px)) 1rem max(20px, env(safe-area-inset-left, 0px));
+  pointer-events: none;
+}
+.brand {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: .6rem;
+  font-family: var(--f-display); font-weight: 800; letter-spacing: .08em;
+  color: var(--ink); text-decoration: none;
+}
+.brand-moon { width: 18px; height: 18px; border-radius: 50%; background: var(--moon); box-shadow: 0 0 18px var(--moon), inset -5px -3px 0 rgba(0,0,0,.18); }
+.topbar-tag { font-family: var(--f-mono); font-size: .75rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+
+.hud {
+  position: fixed; z-index: 5;
+  left: max(20px, env(safe-area-inset-left, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+  display: grid; gap: .15rem; pointer-events: none;
+}
+.hud-label { font-family: var(--f-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.hud-year { font-family: var(--f-mono); font-weight: 700; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; color: var(--moon); text-shadow: 0 0 24px rgba(245,200,66,.45); font-variant-numeric: tabular-nums; }
+.hud-track { width: 140px; height: 3px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: .4rem; }
+.hud-fill { display: block; height: 100%; width: 0%; background: var(--moon); }
+
+/* ---------- sections ---------- */
+main { position: relative; z-index: 2; }
+section {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; align-items: center;
+  padding-block: 6rem;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+h1, h2 { font-family: var(--f-display); line-height: 1.05; margin: 0; text-wrap: balance; }
+.eyebrow { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--moon); margin: 0 0 1rem; }
+.lead { text-shadow: 0 2px 14px rgba(0,0,0,.9); color: var(--muted); font-size: 1.15rem; max-width: 34rem; margin: 1.4rem 0 2rem; }
+
+.hero-inner { max-width: 60rem; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.hero h1 { text-shadow: 0 4px 30px rgba(0,0,0,.6); font-size: clamp(2.6rem, 8.5vw, 6.5rem); font-weight: 800; letter-spacing: -.02em; }
+.hero h1 span { color: var(--moon); text-shadow: 0 0 40px rgba(245,200,66,.35); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .9rem 1.5rem; border-radius: 999px;
+  background: var(--moon); color: #141B36; font-weight: 700; text-decoration: none;
+  box-shadow: 0 0 30px rgba(245,200,66,.35);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 46px rgba(245,200,66,.6); }
+.btn:focus-visible, .brand:focus-visible { outline: 3px solid var(--future); outline-offset: 4px; }
+
+/* exhibit cards: odd rooms on the left, even rooms on the right */
+.exhibit:nth-of-type(odd) { justify-content: flex-end; }
+.card {
+  width: min(30rem, 100%); min-width: 0;
+  padding: 2rem;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  transition: border-color .6s ease, box-shadow .6s ease, transform .6s ease;
+}
+.card.lit { border-color: rgba(245,200,66,.55); box-shadow: 0 0 60px rgba(245,200,66,.12); }
+.card.future.lit { border-color: rgba(127,227,255,.55); box-shadow: 0 0 60px rgba(127,227,255,.12); }
+.room { font-family: var(--f-mono); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.year { font-family: var(--f-mono); font-weight: 700; font-size: 1rem; color: var(--moon); margin: .3rem 0 .6rem; }
+.future .year, .future .fact { color: var(--future); }
+.card h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800; margin-bottom: .9rem; }
+.card p { margin-top: 0; }
+.fact { font-family: var(--f-mono); font-size: .8rem; color: var(--moon); margin: 1.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+
+.finale-inner { max-width: 44rem; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
+.finale h2 { font-size: clamp(2.4rem, 7vw, 5rem); font-weight: 800; }
+
+.footer {
+  position: relative; z-index: 2; text-align: center; color: var(--muted);
+  font-family: var(--f-mono); font-size: .75rem;
+  padding: 2rem max(20px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 6rem) max(20px, env(safe-area-inset-left, 0px));
+}
+
+/* phones: cards sit at the bottom so the 3D object stays visible above */
+@media (max-width: 760px) {
+  .exhibit, .exhibit:nth-of-type(odd) { justify-content: center; align-items: flex-end; padding-bottom: 7rem; }
+  .card { padding: 1.4rem; }
+  .topbar-tag { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .card { transition: none; }
+}
+
+/* ---------- Lumi, the mascot ---------- */
+.lumi {
+  position: fixed; z-index: 20;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  display: flex; flex-direction: column; align-items: flex-end; gap: .4rem;
+  pointer-events: none;
+}
+.lumi > * { pointer-events: auto; }
+.lumi-body { width: 110px; height: 110px; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 50%; }
+.lumi-body canvas { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 18px rgba(245,200,66,.45)); }
+.lumi-body:focus-visible { outline: 3px solid var(--future); outline-offset: 2px; }
+.lumi.sleeping .lumi-body canvas { filter: grayscale(.4) brightness(.8); }
+.lumi-bubble, .lumi-menu {
+  width: min(19rem, calc(100vw - 32px));
+  background: #FFF8E1; color: #141B36;
+  border: 3px solid #141B36; border-radius: 16px 16px 4px 16px;
+  box-shadow: 5px 5px 0 #141B36;           /* retro, 2006-style */
+  padding: .8rem 1rem; font-size: .95rem; line-height: 1.45;
+}
+.lumi-text { margin: 0; }
+.lumi-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.lumi-actions:not(:empty) { margin-top: .6rem; }
+.lumi-actions button, .lumi-menu button {
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: #141B36; color: #FFF8E1; border: 0; border-radius: 8px; padding: .45rem .8rem;
+}
+.lumi-menu { display: grid; gap: .4rem; padding: .7rem; }
+.lumi-menu[hidden], .lumi-bubble[hidden] { display: none; }
+.lumi-menu button { text-align: left; background: transparent; color: #141B36; border: 2px solid #141B36; }
+.lumi-menu button:hover, .lumi-menu button:focus-visible { background: #F5C842; outline: none; }
+
+/* help options from Lumi */
+html.big-text { font-size: 120%; }
+@media (max-width: 760px) { .lumi-body { width: 84px; height: 84px; } .hud { bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); } }
+
+.topbar-play { pointer-events: auto; font-family: var(--f-mono); font-size: .8rem; color: var(--moon); text-decoration: none; letter-spacing: .06em; border: 1px solid rgba(245,200,66,.5); padding: .35rem .8rem; border-radius: 999px; }
+.topbar-play:hover { background: rgba(245,200,66,.12); }
+.topbar-play:focus-visible { outline: 3px solid var(--future); outline-offset: 3px; }
+.topbar-right { display: flex; align-items: center; gap: 1rem; }
+.cta-row { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.btn-ghost { background: transparent; color: var(--ink); box-shadow: none; border: 1px solid var(--line); }
+.btn-ghost:hover { box-shadow: none; border-color: var(--moon); }

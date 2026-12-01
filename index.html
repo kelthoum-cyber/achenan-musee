@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Musée du Futur 3D</title>
+<meta name="description" content="Musée 3D des réussites de l'Humanité, 2006 à 2046. Équipe ACHENAN, Nuit de l'Info 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+  HOW TO EDIT (no coding needed):
+  - Each <section class="exhibit"> is one room of the museum.
+  - Change the texts between the tags.
+  - data-shape = the 3D object shown next to the text. Choose one of:
+      dna, turbine, blackhole, brain, wave, city
+  - data-year = the year shown in the big counter.
+  - Copy/paste a whole <section> to add a room. The 3D scene
+    adds an object automatically.
+============================================================= -->
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <a class="brand" href="#top"><span class="brand-moon" aria-hidden="true"></span>ACHENAN</a>
+  <div class="topbar-right"><span class="topbar-tag">Nuit de l'Info 2026 · 20e édition</span><a class="topbar-play" href="casse.html">Jouer ▶</a></div>
+</header>
+
+<div class="hud" aria-hidden="true">
+  <span class="hud-label">Année visitée</span>
+  <span class="hud-year" id="hudYear">2026</span>
+  <span class="hud-track"><span class="hud-fill" id="hudFill"></span></span>
+</div>
+
+<main id="top">
+
+  <section class="hero" data-year="2026">
+    <div class="hero-inner">
+      <p class="eyebrow">Souvenirs rapportés de 2046</p>
+      <h1>Musée des<br><span>Souvenirs du Futur</span></h1>
+      <p class="lead">Vingt ans d'inventions, de découvertes et de hasards heureux. Traversez le portail et visitez les réussites de l'Humanité, de 2006 à 2046.</p>
+      <a class="btn" href="#salle-1">Commencer la visite <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <section class="exhibit" id="salle-1" data-shape="dna" data-year="2012" data-tip="Salle de la santé ! Avec CRISPR, on corrige l'ADN comme un texte. Regardez la double hélice tourner.">
+    <article class="card">
+      <p class="room">Salle de la santé</p>
+      <p class="year">2012</p>
+      <h2>Les ciseaux génétiques</h2>
+      <p>Emmanuelle Charpentier et Jennifer Doudna montrent qu'un outil de défense des bactéries, CRISPR, peut couper l'ADN à un endroit précis. On peut enfin réparer un gène comme on corrige une faute de frappe.</p>
+      <p class="fact">Prix Nobel de chimie 2020</p>
+    </article>
+  </section>
+
+  <section class="exhibit" id="salle-2" data-shape="turbine" data-year="2020" data-tip="Ça souffle ici ! En 2020, le soleil devient l'électricité la moins chère de l'histoire.">
+    <article class="card">
+      <p class="room">Salle du climat et de l'énergie</p>
+      <p class="year">2020</p>
+      <h2>Le vent et le soleil gagnent</h2>
+      <p>L'Agence internationale de l'énergie annonce que les meilleures centrales solaires produisent l'électricité la moins chère de l'histoire. Les éoliennes poussent partout, en mer comme sur terre.</p>
+      <p class="fact">Réel · rapport AIE 2020</p>
+    </article>
+  </section>
+
+  <section class="exhibit" id="salle-3" data-shape="blackhole" data-year="2019" data-tip="Attention, ne vous approchez pas trop du trou noir. Il a fallu toute la Terre comme télescope pour le photographier.">
+    <article class="card">
+      <p class="room">Salle de l'espace</p>
+      <p class="year">2019</p>
+      <h2>La première photo d'un trou noir</h2>
+      <p>Huit radiotélescopes reliés tout autour de la Terre forment un télescope géant. Ils photographient l'ombre du trou noir de la galaxie M87, à 55 millions d'années-lumière.</p>
+      <p class="fact">Event Horizon Telescope · 10 avril 2019</p>
+    </article>
+  </section>
+
+  <section class="exhibit" id="salle-4" data-shape="brain" data-year="2020" data-tip="Une cousine à moi ! Une IA qui aide les chercheurs au lieu de les remplacer.">
+    <article class="card">
+      <p class="room">Salle de l'intelligence artificielle</p>
+      <p class="year">2020</p>
+      <h2>L'IA qui plie les protéines</h2>
+      <p>AlphaFold prédit la forme 3D des protéines en quelques minutes, un problème qui bloquait la biologie depuis 50 ans. Les chercheurs du monde entier gagnent des années de travail.</p>
+      <p class="fact">Prix Nobel de chimie 2024</p>
+    </article>
+  </section>
+
+  <section class="exhibit" id="salle-5" data-shape="wave" data-year="2034" data-tip="On entre dans les souvenirs du futur. Les cartes bleues racontent ce qui n'est pas encore arrivé.">
+    <article class="card future">
+      <p class="room">Salle de l'océan</p>
+      <p class="year">2034</p>
+      <h2>Le retour des coraux</h2>
+      <p>Des récifs imprimés en 3D et des surfeurs-capteurs mesurent l'eau toute l'année. Pour la première fois, la surface des coraux vivants augmente au lieu de diminuer.</p>
+      <p class="fact">Souvenir du futur</p>
+    </article>
+  </section>
+
+  <section class="exhibit" id="salle-6" data-shape="city" data-year="2046" data-tip="2046, chez moi ! Une ville qui produit plus qu'elle ne consomme.">
+    <article class="card future">
+      <p class="room">Salle des liens humains</p>
+      <p class="year">2046</p>
+      <h2>La ville qui respire</h2>
+      <p>Toits-jardins, énergie partagée entre voisins, rues rendues aux piétons. Une ville produit plus d'énergie et de nourriture qu'elle n'en consomme, et ouvre ses plans à toutes et tous.</p>
+      <p class="fact">Souvenir du futur</p>
+    </article>
+  </section>
+
+  <section class="finale" data-year="2046">
+    <div class="finale-inner">
+      <p class="eyebrow">Fin de la visite</p>
+      <h2>Et la suite,<br>c'est vous.</h2>
+      <p class="lead">Nos souvenirs de 2046 s'effacent déjà. Quelle réussite voulez-vous voir dans ce musée ? Construisons-la dès aujourd'hui.</p>
+      <div class="cta-row"><a class="btn" href="casse.html">Casser le mur de l'oubli <span aria-hidden="true">▶</span></a><a class="btn btn-ghost" href="#top">Revenir au portail <span aria-hidden="true">↑</span></a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">Équipe ACHENAN · Nuit de l'Info 2026 · Prototype</footer>
+
+<!-- Three.js 3D library, loaded from the internet (no install needed) -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="main.js"></script>
+<script type="module" src="mascot.js"></script>
+</body>
+</html>

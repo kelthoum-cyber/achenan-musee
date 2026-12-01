@@ -1,0 +1,60 @@
+/* Casse-Oubli game page. Reuses the tokens from style.css. */
+body.game { overflow: hidden; height: 100%; touch-action: none; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.topbar-link {
+  pointer-events: auto; color: var(--muted); text-decoration: none;
+  font-family: var(--f-mono); font-size: .8rem; letter-spacing: .06em;
+}
+.topbar-link:hover { color: var(--ink); }
+.topbar-link:focus-visible { outline: 3px solid var(--future); outline-offset: 4px; }
+
+.ghud {
+  position: fixed; z-index: 5; left: 50%; transform: translateX(-50%);
+  top: calc(env(safe-area-inset-top, 0px) + 4.2rem);
+  display: flex; gap: clamp(1rem, 4vw, 2.5rem);
+  pointer-events: none; text-align: center;
+}
+.ghud div { display: grid; }
+.ghud b { font-family: var(--f-mono); font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--moon); font-variant-numeric: tabular-nums; }
+
+.memory {
+  position: fixed; z-index: 6; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+  transform: translateX(-50%);
+  width: min(26rem, calc(100% - 32px));
+  padding: 1rem 1.2rem; border-radius: 14px;
+  background: var(--glass); border: 1px solid rgba(245,200,66,.6);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 0 50px rgba(245,200,66,.25);
+  animation: pop .35s ease-out;
+}
+.memory .year { margin: .1rem 0 .2rem; }
+.memory-title { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 1.25rem; }
+@keyframes pop { from { transform: translate(-50%, 20px); opacity: 0; } }
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10;
+  display: grid; place-items: center; min-height: 0;
+  padding-block: 2rem;
+  background: radial-gradient(ellipse at center, rgba(7,11,31,.55), rgba(7,11,31,.9));
+}
+.overlay-card { width: min(34rem, 100%); text-align: center; display: flex; flex-direction: column; align-items: center; }
+.overlay h1, .overlay h2 { font-size: clamp(2.6rem, 9vw, 5rem); font-weight: 800; }
+.overlay h1 span { color: var(--moon); }
+.overlay .lead { margin: 1rem 0 1.2rem; }
+.howto, .saved { list-style: none; padding: 0; margin: 0 0 1.6rem; display: grid; gap: .35rem; color: var(--muted); font-size: .95rem; }
+.howto b { color: var(--ink); }
+.saved li { font-family: var(--f-mono); font-size: .85rem; color: var(--ink); }
+.saved li span { color: var(--moon); margin-right: .5rem; }
+.btn { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.btn:focus-visible { outline: 3px solid var(--future); outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .ghud { top: calc(env(safe-area-inset-top, 0px) + 3.6rem); }
+  .howto { font-size: .85rem; }
+}
+.overlay[hidden], .memory[hidden] { display: none; }
+@media (min-width: 900px) {
+  .ghud { left: max(28px, env(safe-area-inset-left, 0px)); transform: none; top: 34%; flex-direction: column; text-align: left; gap: 1.2rem; }
+  .ghud b { font-size: 2rem; }
+}

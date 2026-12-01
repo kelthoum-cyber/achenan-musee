@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casse-Oubli</title>
+<meta name="description" content="Casse-Oubli : un casse-briques 3D où l'on brise le brouillard de l'oubli pour sauver les souvenirs du futur. Équipe ACHENAN, Nuit de l'Info 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="casse.css">
+</head>
+<body class="game">
+
+<canvas id="game" aria-label="Zone de jeu du casse-briques"></canvas>
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-moon" aria-hidden="true"></span>ACHENAN</a>
+  <a class="topbar-link" href="index.html">← Retour au musée</a>
+</header>
+
+<div class="ghud" aria-live="polite">
+  <div><span class="hud-label">Score</span><b id="score">0</b></div>
+  <div><span class="hud-label">Vies</span><b id="lives">3</b></div>
+  <div><span class="hud-label">Niveau</span><b id="level">1</b></div>
+  <div><span class="hud-label">Souvenirs</span><b id="mem">0</b></div>
+</div>
+
+<div class="memory" id="memory" hidden>
+  <p class="room" id="memRoom">Souvenir sauvé</p>
+  <p class="year" id="memYear">2012</p>
+  <p class="memory-title" id="memTitle">Titre</p>
+</div>
+
+<section class="overlay" id="startScreen">
+  <div class="overlay-card">
+    <p class="eyebrow">Défi Casse-site · Nuit de l'Info 2026</p>
+    <h1>Casse-<span>Oubli</span></h1>
+    <p class="lead">Le brouillard de l'oubli a muré le Musée du Futur. Chaque brique cache un souvenir de 2046. Cassez le mur pour les sauver avant qu'ils ne s'effacent.</p>
+    <ul class="howto">
+      <li><b>Souris / doigt</b> : déplacer la plateforme</li>
+      <li><b>← →</b> ou <b>A D</b> : déplacer au clavier</li>
+      <li><b>Espace</b> ou clic : lancer la balle</li>
+      <li><b>Briques dorées</b> : un souvenir du futur, et une balle en plus</li>
+    </ul>
+    <button class="btn" id="playBtn" type="button">Jouer <span aria-hidden="true">▶</span></button>
+  </div>
+</section>
+
+<section class="overlay" id="endScreen" hidden>
+  <div class="overlay-card">
+    <p class="eyebrow" id="endEyebrow">Fin de partie</p>
+    <h2 id="endTitle">Le musée est sauvé</h2>
+    <p class="lead" id="endText"></p>
+    <ul class="saved" id="savedList"></ul>
+    <button class="btn" id="againBtn" type="button">Rejouer <span aria-hidden="true">↻</span></button>
+  </div>
+</section>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="casse.js"></script>
+</body>
+</html>
