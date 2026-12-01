@@ -10,9 +10,10 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const SETTINGS = {
-  moon: 0xF5C842,        // main accent colour
-  future: 0x7FE3FF,      // colour for "future" objects
-  glow: 0.75,            // strength of the glow effect (0 = none)
+  moon: 0xE3A72F,        // main accent colour (ochre)
+  future: 0x3F9C7E,      // colour for "future" objects (sea green)
+  red: 0xE0533D, blue: 0x3C64C8, paper: 0xF3EDE2,
+  glow: 0.4,            // strength of the glow effect (0 = none)
   stars: 5000,           // number of stars
   roomSpacing: 18,       // distance between two rooms in the 3D corridor
 };
@@ -33,26 +34,43 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x070B1F, 0.018);
+scene.fog = new THREE.FogExp2(0x16203a, 0.016);
+// sky: ink blue at the top, plum at the bottom
+{
+  const cv = document.createElement('canvas'); cv.width = 2; cv.height = 256;
+  const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#0E1830'); gr.addColorStop(1, '#2E2342');
+  g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; scene.background = tex;
+}
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 400);
 camera.position.set(0, 0, 12);
 
-scene.add(new THREE.AmbientLight(0x8890c0, 0.6));
-const keyLight = new THREE.PointLight(SETTINGS.moon, 60, 60);
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x2e2342, 1.4));
+const keyLight = new THREE.PointLight(0xfff1dc, 70, 60);
 scene.add(keyLight);
 
 // ---------- glow (bloom) ----------
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), SETTINGS.glow, 0.45, 0.55);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), SETTINGS.glow, 0.5, 0.8);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // ---------- small helpers ----------
+// painted, slightly glowing material (lower the 0.3 for a more matte look)
 const glowMat = (color, intensity = 1.5) => new THREE.MeshStandardMaterial({
-  color, emissive: color, emissiveIntensity: intensity, roughness: 0.4, metalness: 0.1,
+  color, emissive: color, emissiveIntensity: intensity * 0.3, roughness: 0.6, metalness: 0.05,
 });
 const rand = (a, b) => a + Math.random() * (b - a);
+// round soft dot used for stars and dust (instead of square pixels)
+const dot = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.4, 'rgba(255,255,255,.8)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
 
 // ---------- read rooms from the HTML ----------
 const sections = [...document.querySelectorAll('main > section')];
@@ -66,13 +84,13 @@ const lastZ = roomZ(Math.max(exhibits.length - 1, 0));
   const c = new THREE.Color();
   for (let i = 0; i < n; i++) {
     pos[i * 3] = rand(-80, 80); pos[i * 3 + 1] = rand(-50, 50); pos[i * 3 + 2] = rand(lastZ - 120, 30);
-    c.setHSL(rand(0.55, 0.68), 0.5, rand(0.6, 1)); if (Math.random() < 0.08) c.set(SETTINGS.moon);
+    c.setHSL(rand(0.08, 0.13), 0.35, rand(0.7, 0.95)); if (Math.random() < 0.05) c.set(SETTINGS.moon);
     col.set([c.r, c.g, c.b], i * 3);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.12, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false })));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.16, map: dot, vertexColors: true, transparent: true, opacity: 0.9, depthWrite: false })));
 }
 
 // ---------- the moon (hand-painted texture, no image files needed) ----------
@@ -95,14 +113,14 @@ const moon = (() => {
 // ---------- the time portal (rings you fly through) ----------
 const portal = new THREE.Group();
 {
-  const gate = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.09, 16, 120), glowMat(SETTINGS.moon, 1.6));
+  const gate = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.09, 16, 120), glowMat(SETTINGS.moon, 4));
   portal.add(gate);
-  const colA = new THREE.Color(SETTINGS.moon), colB = new THREE.Color(SETTINGS.future);
+  const colA = new THREE.Color(SETTINGS.moon), colB = new THREE.Color(SETTINGS.red);
   for (let i = 1; i <= 22; i++) {
     const t = i / 22;
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(3.4 - t * 0.6, 0.025, 8, 90),
-      glowMat(colA.clone().lerp(colB, t), 1.1 * (1 - t * 0.4)),
+      glowMat(colA.clone().lerp(colB, t), 3 * (1 - t * 0.4)),
     );
     ring.position.z = -i * 0.9;
     ring.userData.phase = i * 0.35;
@@ -119,7 +137,7 @@ const dust = (() => {
     pos.set([Math.cos(a) * r, Math.sin(a) * r, rand(-22, 4)], i * 3);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const p = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.06, color: SETTINGS.future, transparent: true, opacity: 0.8, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.06, map: dot, color: SETTINGS.paper, transparent: true, opacity: 0.5, depthWrite: false, blending: THREE.AdditiveBlending }));
   scene.add(p);
   return p;
 })();
@@ -131,8 +149,8 @@ const dust = (() => {
 const SHAPES = {
   dna() {
     const group = new THREE.Group();
-    const a = glowMat(SETTINGS.moon, 1.6), b = glowMat(SETTINGS.future, 1.6);
-    const rung = new THREE.MeshStandardMaterial({ color: 0x9aa3d6, emissive: 0x3a4380, emissiveIntensity: 0.6 });
+    const a = glowMat(SETTINGS.red, 1.6), b = glowMat(SETTINGS.blue, 1.6);
+    const rung = new THREE.MeshStandardMaterial({ color: SETTINGS.paper, roughness: 0.7 });
     const ball = new THREE.SphereGeometry(0.13, 16, 16);
     for (let i = 0; i < 34; i++) {
       const y = (i - 17) * 0.2, ang = i * 0.45;
@@ -149,7 +167,7 @@ const SHAPES = {
 
   turbine() {
     const group = new THREE.Group();
-    const white = new THREE.MeshStandardMaterial({ color: 0xe9ecff, roughness: 0.3, metalness: 0.2, emissive: 0x223, emissiveIntensity: 0.4 });
+    const white = new THREE.MeshStandardMaterial({ color: SETTINGS.paper, roughness: 0.5, metalness: 0.1 });
     const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.18, 4, 16), white); tower.position.y = -0.6;
     const head = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 0.7), white); head.position.set(0, 1.45, 0.1);
     const hub = new THREE.Group(); hub.position.set(0, 1.45, 0.5);
@@ -160,7 +178,7 @@ const SHAPES = {
     }
     // a little ring of solar panels at the foot
     for (let k = 0; k < 10; k++) {
-      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.02, 0.3), glowMat(0x3b6dff, 0.9));
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.02, 0.3), glowMat(SETTINGS.blue, 0.9));
       const ang = (k / 10) * Math.PI * 2;
       panel.position.set(Math.cos(ang) * 1.4, -2.55, Math.sin(ang) * 1.4); panel.rotation.set(-0.4, -ang, 0);
       group.add(panel);
@@ -193,7 +211,7 @@ const SHAPES = {
     const ball = new THREE.SphereGeometry(0.12, 16, 16);
     layers.forEach((count, L) => {
       for (let i = 0; i < count; i++) {
-        const m = new THREE.Mesh(ball, glowMat(L % 2 ? SETTINGS.future : SETTINGS.moon, 1));
+        const m = new THREE.Mesh(ball, glowMat(L % 2 ? SETTINGS.blue : SETTINGS.moon, 1));
         m.position.set((L - (layers.length - 1) / 2) * spacing, (i - (count - 1) / 2) * 0.55, rand(-0.3, 0.3));
         m.userData.L = L; nodes.push(m); group.add(m);
       }
@@ -201,12 +219,12 @@ const SHAPES = {
     const pts = [];
     nodes.forEach(a => nodes.forEach(b => { if (b.userData.L === a.userData.L + 1) pts.push(a.position, b.position); }));
     group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),
-      new THREE.LineBasicMaterial({ color: 0x8fa0ff, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending })));
+      new THREE.LineBasicMaterial({ color: SETTINGS.paper, transparent: true, opacity: 0.3 })));
     return {
       group,
       update: t => {
         group.rotation.y = Math.sin(t * 0.4) * 0.7;
-        nodes.forEach((n, i) => { n.material.emissiveIntensity = 0.6 + Math.max(0, Math.sin(t * 3 - n.userData.L * 1.2 + i * 0.3)) * 3; });
+        nodes.forEach((n, i) => { n.material.emissiveIntensity = 0.2 + Math.max(0, Math.sin(t * 3 - n.userData.L * 1.2 + i * 0.3)) * 1.2; });
       },
     };
   },
@@ -215,11 +233,11 @@ const SHAPES = {
     const group = new THREE.Group();
     const size = 60, geo = new THREE.PlaneGeometry(6, 6, size, size); geo.rotateX(-Math.PI / 2);
     const base = geo.attributes.position.array.slice();
-    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.05, color: SETTINGS.future, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+    const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.06, color: 0x6FC3A8, blending: THREE.NormalBlending, transparent: true, depthWrite: false }));
     group.add(pts);
     // corals: little glowing branches
     for (let k = 0; k < 7; k++) {
-      const coral = new THREE.Mesh(new THREE.ConeGeometry(0.12, rand(0.6, 1.3), 6), glowMat(k % 2 ? 0xff7fa8 : SETTINGS.moon, 1.4));
+      const coral = new THREE.Mesh(new THREE.ConeGeometry(0.12, rand(0.6, 1.3), 6), glowMat(k % 2 ? SETTINGS.red : 0xF08A6E, 1.4));
       coral.position.set(rand(-1.6, 1.6), -0.6, rand(-1.6, 1.6)); group.add(coral);
     }
     group.rotation.x = 0.35;
@@ -239,15 +257,15 @@ const SHAPES = {
 
   city() {
     const group = new THREE.Group();
-    const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, 0.15, 64), new THREE.MeshStandardMaterial({ color: 0x1b2a55, emissive: 0x0d1838, roughness: 0.6 }));
+    const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, 0.15, 64), new THREE.MeshStandardMaterial({ color: 0x3a3350, roughness: 0.8 }));
     disc.position.y = -1.5; group.add(disc);
     const towers = [];
     for (let k = 0; k < 26; k++) {
       const h = rand(0.4, 2.6), a = rand(0, Math.PI * 2), r = Math.sqrt(Math.random()) * 2;
-      const tw = new THREE.Mesh(new THREE.BoxGeometry(0.28, h, 0.28), glowMat(Math.random() < 0.5 ? SETTINGS.future : SETTINGS.moon, 0.5));
+      const tw = new THREE.Mesh(new THREE.BoxGeometry(0.28, h, 0.28), glowMat([SETTINGS.paper, SETTINGS.moon, SETTINGS.red, SETTINGS.blue][Math.floor(Math.random() * 4)], 0.5));
       tw.position.set(Math.cos(a) * r, -1.45 + h / 2, Math.sin(a) * r); towers.push(tw); group.add(tw);
       // green roof garden
-      const roof = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 10), glowMat(0x6dff9e, 1.2));
+      const roof = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 10), glowMat(SETTINGS.future, 1.2));
       roof.position.set(tw.position.x, -1.45 + h + 0.05, tw.position.z); roof.scale.y = 0.5; group.add(roof);
     }
     const halo = new THREE.Mesh(new THREE.TorusGeometry(2.9, 0.02, 8, 120), glowMat(SETTINGS.moon, 3));
@@ -256,7 +274,7 @@ const SHAPES = {
       group,
       update: t => {
         group.rotation.y = t * 0.2; halo.position.y = 0.6 + Math.sin(t) * 0.3;
-        towers.forEach((tw, i) => { tw.material.emissiveIntensity = 0.4 + (Math.sin(t * 2 + i) + 1) * 0.5; });
+        towers.forEach((tw, i) => { tw.material.emissiveIntensity = 0.1 + (Math.sin(t * 2 + i) + 1) * 0.15; });
       },
     };
   },
@@ -265,8 +283,8 @@ const SHAPES = {
 // pedestal under each object, like in a real museum
 function pedestal() {
   const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.5, 0.5, 48), new THREE.MeshStandardMaterial({ color: 0x141c42, roughness: 0.5, metalness: 0.4 }));
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.03, 8, 80), glowMat(SETTINGS.moon, 2.5));
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.5, 0.5, 48), new THREE.MeshStandardMaterial({ color: 0x2a2540, roughness: 0.7, metalness: 0.1 }));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.03, 8, 80), glowMat(SETTINGS.moon, 3));
   rim.rotation.x = Math.PI / 2; rim.position.y = 0.26; g.add(base, rim);
   g.position.y = -3.3;
   return g;
@@ -288,8 +306,9 @@ const rooms = exhibits.map((section, i) => {
 const planet = (() => {
   const mat = new THREE.ShaderMaterial({
     uniforms: { c: { value: new THREE.Color(SETTINGS.moon) }, fade: { value: 0 } },
+    transparent: true, depthWrite: false,
     vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix*vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
-    fragmentShader: `uniform vec3 c; uniform float fade; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.-max(dot(vN,vV),0.),3.); gl_FragColor = vec4(mix(vec3(.02,.04,.12), c*1.3, f) * fade, 1.); }`,
+    fragmentShader: `uniform vec3 c; uniform float fade; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.-max(dot(vN,vV),0.),3.); gl_FragColor = vec4(mix(vec3(.06,.07,.14), c*1.1, f), fade); }`,
   });
   const m = new THREE.Mesh(new THREE.SphereGeometry(30, 96, 96), mat);
   m.position.set(0, -34, lastZ - 55);
@@ -381,6 +400,7 @@ function frame() {
   planet.rotation.y = t * 0.02;
   // the planet only appears at the end of the visit
   planet.material.uniforms.fade.value = THREE.MathUtils.clamp((lastZ + 8 - camera.position.z) / 18, 0, 1);
+  planet.visible = planet.material.uniforms.fade.value > 0.01;
   rooms.forEach(r => { r.update(t); r.holder.position.y = 0.3 + Math.sin(t + r.z) * 0.12; });
 
   composer.render();

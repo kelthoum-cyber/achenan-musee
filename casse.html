@@ -6,7 +6,7 @@
 <title>Casse-Oubli</title>
 <meta name="description" content="Casse-Oubli : un casse-briques 3D où l'on brise le brouillard de l'oubli pour sauver les souvenirs du futur. Équipe ACHENAN, Nuit de l'Info 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="casse.css">
 </head>
@@ -35,7 +35,7 @@
 <section class="overlay" id="startScreen">
   <div class="overlay-card">
     <p class="eyebrow">Défi Casse-site · Nuit de l'Info 2026</p>
-    <h1>Casse-<span>Oubli</span></h1>
+    <h1>Casse-<em>Oubli</em></h1>
     <p class="lead">Le brouillard de l'oubli a muré le Musée du Futur. Chaque brique cache un souvenir de 2046. Cassez le mur pour les sauver avant qu'ils ne s'effacent.</p>
     <ul class="howto">
       <li><b>Souris / doigt</b> : déplacer la plateforme</li>
@@ -43,7 +43,7 @@
       <li><b>Espace</b> ou clic : lancer la balle</li>
       <li><b>Briques dorées</b> : un souvenir du futur, et une balle en plus</li>
     </ul>
-    <button class="btn" id="playBtn" type="button">Jouer <span aria-hidden="true">▶</span></button>
+    <div class="cta-row"><button class="btn" id="playBtn" type="button">Jouer <span aria-hidden="true">▶</span></button><a class="btn btn-ghost" href="index.html#casse">Casser le vrai site</a></div>
   </div>
 </section>
 
@@ -64,5 +64,6 @@
 } }
 </script>
 <script type="module" src="casse.js"></script>
+<script type="module" src="mascot.js"></script>
 </body>
 </html>

@@ -58,18 +58,24 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x070B1F);
+{
+  const cv = document.createElement('canvas'); cv.width = 2; cv.height = 256;
+  const g = cv.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#0E1830'); gr.addColorStop(1, '#2E2342');
+  g.fillStyle = gr; g.fillRect(0, 0, 2, 256);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; scene.background = tex;
+}
 const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 300);
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.4, 0.72));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.35, 0.4, 0.82));
 composer.addPass(new OutputPass());
 
-scene.add(new THREE.AmbientLight(0x9aa3d6, 0.7));
-const light = new THREE.PointLight(0xffffff, 120, 80); light.position.set(0, -6, 14); scene.add(light);
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x2e2342, 1.5));
+const light = new THREE.PointLight(0xfff1dc, 140, 80); light.position.set(0, -6, 14); scene.add(light);
 
-const MOON = 0xF5C842, FUTURE = 0x7FE3FF;
-const glow = (c, i = 1.2) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i, roughness: 0.35, metalness: 0.2 });
+const MOON = 0xE3A72F, FUTURE = 0xF3EDE2; // ochre and paper white
+const glow = (c, i = 1.2) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: i * 0.3, roughness: 0.6, metalness: 0.05 });
 
 // play field: x from -W to W, y from -H to H
 const W = 8, H = 10;
@@ -79,7 +85,7 @@ const W = 8, H = 10;
   const n = 2500, p = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) p.set([(Math.random() - .5) * 140, (Math.random() - .5) * 100, -10 - Math.random() * 60], i * 3);
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.15, color: 0xc9d0ff, transparent: true, opacity: .8 })));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.15, color: 0xF3E6CF, transparent: true, opacity: .7 })));
 }
 
 // frame of the field (glowing walls)
@@ -90,9 +96,9 @@ const W = 8, H = 10;
   const r = l.clone(); r.position.x = W + 0.1;
   const top = new THREE.Mesh(new THREE.BoxGeometry(2 * W + 0.35, 0.15, 0.4), mat); top.position.y = H + 0.1;
   scene.add(l, r, top);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2 * W, 2 * H), new THREE.MeshStandardMaterial({ color: 0x0c1433, roughness: .9 }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2 * W, 2 * H), new THREE.MeshStandardMaterial({ color: 0x1a2038, roughness: .95 }));
   floor.position.z = -0.6; scene.add(floor);
-  const grid = new THREE.GridHelper(2 * H, 20, 0x26315C, 0x1a2350); grid.rotation.x = Math.PI / 2; grid.position.z = -0.58;
+  const grid = new THREE.GridHelper(2 * H, 20, 0x3a3550, 0x2a2a44); grid.rotation.x = Math.PI / 2; grid.position.z = -0.58;
   grid.scale.x = W / H; scene.add(grid);
 }
 
@@ -102,14 +108,14 @@ paddle.position.y = -H + 1; scene.add(paddle);
 const ballGeo = new THREE.SphereGeometry(0.28, 24, 24);
 let balls = [];
 function makeBall(x, y, vx, vy) {
-  const m = new THREE.Mesh(ballGeo, glow(0xffffff, 2.5));
+  const m = new THREE.Mesh(ballGeo, glow(0xffffff, 4));
   m.position.set(x, y, 0); scene.add(m);
   const b = { m, vx, vy, stuck: false }; balls.push(b); return b;
 }
 
 // bricks
 const brickGeo = new THREE.BoxGeometry(1, 1, 1);
-const COLORS = [0x3d5bff, 0x7a3dff, 0x1e8bff, 0x00c2e0, 0x9b5cff, 0x3d7bff];
+const COLORS = [0x3C64C8, 0x3F9C7E, 0xD9822B, 0x6B4C9A, 0x2F7FA8, 0xC9573F]; // real pigments
 let bricks = [];
 function buildLevel(idx) {
   bricks.forEach(b => scene.remove(b.m)); bricks = [];
@@ -118,7 +124,7 @@ function buildLevel(idx) {
   rows.forEach((row, r) => [...row].forEach((ch, c) => {
     if (ch === '.') return;
     const gold = ch === '*', strong = ch === '=';
-    const mat = gold ? glow(MOON, 1.0) : strong ? glow(0xff4f9a, 0.45) : glow(COLORS[r % COLORS.length], 0.35);
+    const mat = gold ? glow(MOON, 1.0) : strong ? glow(0xE0533D, 0.45) : glow(COLORS[r % COLORS.length], 0.35);
     const m = new THREE.Mesh(brickGeo, mat);
     m.scale.set(bw - 0.12, bh - 0.12, 0.7);
     const x = -W + 0.2 + bw * (c + 0.5), y = H - 1.4 - r * bh;
@@ -144,8 +150,9 @@ function explode(x, y, color, n = 16) {
 
 // tiny sound effects, generated (no files)
 let audio;
+let muted = false;
 function beep(freq = 440, dur = 0.06, type = 'square', vol = 0.05) {
-  if (!audio) return;
+  if (!audio || muted) return;
   const o = audio.createOscillator(), g = audio.createGain();
   o.type = type; o.frequency.value = freq; g.gain.value = vol;
   g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + dur);
@@ -191,6 +198,7 @@ function showMemory() {
 }
 function endGame(won) {
   state.running = false;
+  document.dispatchEvent(new CustomEvent(won ? 'casse:won' : 'casse:over'));
   $('endEyebrow').textContent = won ? 'Victoire' : 'Fin de partie';
   $('endTitle').textContent = won ? 'Le musée est sauvé' : "L'oubli a gagné";
   $('endText').textContent = won
@@ -274,7 +282,7 @@ function hitBrick(br) {
   state.score += br.gold ? 100 : 10;
   beep(br.gold ? 880 : 660, br.gold ? 0.2 : 0.07, br.gold ? 'sine' : 'square');
   if (br.gold) {
-    showMemory();
+    showMemory(); document.dispatchEvent(new CustomEvent('casse:memory'));
     const src = balls.find(b => !b.stuck) || balls[0];
     if (src) makeBall(src.m.position.x, src.m.position.y, -src.vx, Math.abs(src.vy)); // bonus ball
   }
@@ -283,6 +291,7 @@ function hitBrick(br) {
     state.level++;
     if (state.level >= LEVELS.length) { endGame(true); return; }
     beep(990, 0.3, 'sine'); buildLevel(state.level); resetBall(); updateHud();
+    document.dispatchEvent(new CustomEvent('casse:level'));
   }
 }
 
@@ -311,6 +320,7 @@ function frame() {
     for (let s = 0; s < steps; s++) balls = balls.filter(b => { const ok = stepBall(b, dt / steps); if (!ok) scene.remove(b.m); return ok; });
     if (state.running && balls.length === 0) {
       state.lives--; updateHud(); beep(120, 0.4, 'sawtooth');
+      if (state.lives > 0) document.dispatchEvent(new CustomEvent('casse:lost'));
       if (state.lives <= 0) endGame(false); else resetBall();
     }
   } else {
@@ -343,3 +353,10 @@ function frame() {
   requestAnimationFrame(frame);
 }
 frame();
+
+// help from Lumi the mascot
+document.addEventListener('lumi:slow', () => {
+  SETTINGS.ballSpeed *= 0.75;
+  balls.forEach(b => { b.vx *= 0.75; b.vy *= 0.75; });
+});
+document.addEventListener('lumi:sound', () => { muted = !muted; });

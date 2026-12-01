@@ -6,7 +6,7 @@
 <title>Musée du Futur 3D</title>
 <meta name="description" content="Musée 3D des réussites de l'Humanité, 2006 à 2046. Équipe ACHENAN, Nuit de l'Info 2026.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,7 +26,7 @@
 
 <header class="topbar">
   <a class="brand" href="#top"><span class="brand-moon" aria-hidden="true"></span>ACHENAN</a>
-  <div class="topbar-right"><span class="topbar-tag">Nuit de l'Info 2026 · 20e édition</span><a class="topbar-play" href="casse.html">Jouer ▶</a></div>
+  <div class="topbar-right"><span class="topbar-tag">Nuit de l'Info 2026 · 20e édition</span><button class="topbar-break" type="button" data-casse-site>Casser ce site</button><a class="topbar-play" href="casse.html">Jouer ▶</a></div>
 </header>
 
 <div class="hud" aria-hidden="true">
@@ -40,7 +40,7 @@
   <section class="hero" data-year="2026">
     <div class="hero-inner">
       <p class="eyebrow">Souvenirs rapportés de 2046</p>
-      <h1>Musée des<br><span>Souvenirs du Futur</span></h1>
+      <h1>Musée des<br><em>Souvenirs du Futur</em></h1>
       <p class="lead">Vingt ans d'inventions, de découvertes et de hasards heureux. Traversez le portail et visitez les réussites de l'Humanité, de 2006 à 2046.</p>
       <a class="btn" href="#salle-1">Commencer la visite <span aria-hidden="true">↓</span></a>
     </div>
@@ -48,8 +48,8 @@
 
   <section class="exhibit" id="salle-1" data-shape="dna" data-year="2012" data-tip="Salle de la santé ! Avec CRISPR, on corrige l'ADN comme un texte. Regardez la double hélice tourner.">
     <article class="card">
-      <p class="room">Salle de la santé</p>
       <p class="year">2012</p>
+      <p class="room">Salle de la santé</p>
       <h2>Les ciseaux génétiques</h2>
       <p>Emmanuelle Charpentier et Jennifer Doudna montrent qu'un outil de défense des bactéries, CRISPR, peut couper l'ADN à un endroit précis. On peut enfin réparer un gène comme on corrige une faute de frappe.</p>
       <p class="fact">Prix Nobel de chimie 2020</p>
@@ -58,8 +58,8 @@
 
   <section class="exhibit" id="salle-2" data-shape="turbine" data-year="2020" data-tip="Ça souffle ici ! En 2020, le soleil devient l'électricité la moins chère de l'histoire.">
     <article class="card">
-      <p class="room">Salle du climat et de l'énergie</p>
       <p class="year">2020</p>
+      <p class="room">Salle du climat et de l'énergie</p>
       <h2>Le vent et le soleil gagnent</h2>
       <p>L'Agence internationale de l'énergie annonce que les meilleures centrales solaires produisent l'électricité la moins chère de l'histoire. Les éoliennes poussent partout, en mer comme sur terre.</p>
       <p class="fact">Réel · rapport AIE 2020</p>
@@ -68,8 +68,8 @@
 
   <section class="exhibit" id="salle-3" data-shape="blackhole" data-year="2019" data-tip="Attention, ne vous approchez pas trop du trou noir. Il a fallu toute la Terre comme télescope pour le photographier.">
     <article class="card">
-      <p class="room">Salle de l'espace</p>
       <p class="year">2019</p>
+      <p class="room">Salle de l'espace</p>
       <h2>La première photo d'un trou noir</h2>
       <p>Huit radiotélescopes reliés tout autour de la Terre forment un télescope géant. Ils photographient l'ombre du trou noir de la galaxie M87, à 55 millions d'années-lumière.</p>
       <p class="fact">Event Horizon Telescope · 10 avril 2019</p>
@@ -78,8 +78,8 @@
 
   <section class="exhibit" id="salle-4" data-shape="brain" data-year="2020" data-tip="Une cousine à moi ! Une IA qui aide les chercheurs au lieu de les remplacer.">
     <article class="card">
-      <p class="room">Salle de l'intelligence artificielle</p>
       <p class="year">2020</p>
+      <p class="room">Salle de l'intelligence artificielle</p>
       <h2>L'IA qui plie les protéines</h2>
       <p>AlphaFold prédit la forme 3D des protéines en quelques minutes, un problème qui bloquait la biologie depuis 50 ans. Les chercheurs du monde entier gagnent des années de travail.</p>
       <p class="fact">Prix Nobel de chimie 2024</p>
@@ -88,8 +88,8 @@
 
   <section class="exhibit" id="salle-5" data-shape="wave" data-year="2034" data-tip="On entre dans les souvenirs du futur. Les cartes bleues racontent ce qui n'est pas encore arrivé.">
     <article class="card future">
-      <p class="room">Salle de l'océan</p>
       <p class="year">2034</p>
+      <p class="room">Salle de l'océan</p>
       <h2>Le retour des coraux</h2>
       <p>Des récifs imprimés en 3D et des surfeurs-capteurs mesurent l'eau toute l'année. Pour la première fois, la surface des coraux vivants augmente au lieu de diminuer.</p>
       <p class="fact">Souvenir du futur</p>
@@ -98,8 +98,8 @@
 
   <section class="exhibit" id="salle-6" data-shape="city" data-year="2046" data-tip="2046, chez moi ! Une ville qui produit plus qu'elle ne consomme.">
     <article class="card future">
-      <p class="room">Salle des liens humains</p>
       <p class="year">2046</p>
+      <p class="room">Salle des liens humains</p>
       <h2>La ville qui respire</h2>
       <p>Toits-jardins, énergie partagée entre voisins, rues rendues aux piétons. Une ville produit plus d'énergie et de nourriture qu'elle n'en consomme, et ouvre ses plans à toutes et tous.</p>
       <p class="fact">Souvenir du futur</p>
@@ -109,7 +109,7 @@
   <section class="finale" data-year="2046">
     <div class="finale-inner">
       <p class="eyebrow">Fin de la visite</p>
-      <h2>Et la suite,<br>c'est vous.</h2>
+      <h2>Et la suite,<br><em>c'est vous.</em></h2>
       <p class="lead">Nos souvenirs de 2046 s'effacent déjà. Quelle réussite voulez-vous voir dans ce musée ? Construisons-la dès aujourd'hui.</p>
       <div class="cta-row"><a class="btn" href="casse.html">Casser le mur de l'oubli <span aria-hidden="true">▶</span></a><a class="btn btn-ghost" href="#top">Revenir au portail <span aria-hidden="true">↑</span></a></div>
     </div>
@@ -128,5 +128,6 @@
 </script>
 <script type="module" src="main.js"></script>
 <script type="module" src="mascot.js"></script>
+<script type="module" src="casse-site.js"></script>
 </body>
 </html>

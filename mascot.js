@@ -6,6 +6,8 @@
 // =====================================================================
 import * as THREE from 'three';
 
+const onGame = document.body.classList.contains('game'); // true on casse.html
+
 const LINES = {
   hello: "Bonjour ! Je suis Lumi, la mascotte du musée… depuis 2006 ! Faites défiler pour traverser le portail. Cliquez sur moi si besoin.",
   idle: "Vous êtes perdu·e ? Je peux vous faire la visite guidée, il suffit de cliquer sur moi.",
@@ -17,6 +19,19 @@ const LINES = {
   awake: "Me revoilà ! Que puis-je faire pour vous ?",
   bigger: "Texte agrandi. Re-cliquez pour revenir à la taille normale.",
   calm: "Animations ralenties. Le voyage sera plus doux.",
+  // Casse-site mode on the museum page
+  breakStart: "Hé ! C'est MON musée ! … Bon, d'accord. Visez les gros titres, ils valent plus de points.",
+  breakWon: "Plus rien ! Heureusement, j'ai gardé une sauvegarde depuis 2006.",
+  breakLost: "Raté ! Utilisez les bords de la plateforme pour changer d'angle.",
+  // game page
+  gameHello: "Bienvenue dans Casse-Oubli ! Je reste là si vous avez besoin d'aide. Cliquez sur moi pour les astuces.",
+  gameTips: "Astuce : la balle part plus en biais si elle touche le bord de la plateforme. Les briques roses demandent deux coups, les dorées donnent une balle en plus.",
+  gameLost: "Aïe ! Pas de panique. Vous voulez que je ralentisse la balle ?",
+  gameMemory: "Un souvenir sauvé ! Continuez, il en reste d'autres derrière le mur.",
+  gameLevel: "Niveau suivant ! Le mur est plus solide, mais vous aussi.",
+  gameSlow: "Balle ralentie. Prenez votre temps.",
+  gameSound: "Son coupé ou rallumé, comme vous voulez.",
+  gameOver: "Partie finie. Vous avez fait de votre mieux, on réessaie ?",
 };
 
 const store = {
@@ -41,8 +56,15 @@ root.innerHTML = `
     <button role="menuitem" data-act="bigger">Texte plus grand</button>
     <button role="menuitem" data-act="calm">Moins d'animations</button>
     <button role="menuitem" data-act="game">Jouer au Casse-Oubli</button>
+    <button role="menuitem" data-act="break">Casser ce site</button>
     <button role="menuitem" data-act="quiet">Chut, Lumi</button>
   </div>`;
+if (onGame) root.querySelector('.lumi-menu').innerHTML = `
+    <button role="menuitem" data-act="tips">Une astuce, Lumi ?</button>
+    <button role="menuitem" data-act="slow">Ralentir la balle</button>
+    <button role="menuitem" data-act="sound">Couper / remettre le son</button>
+    <button role="menuitem" data-act="museum">Retour au musée</button>
+    <button role="menuitem" data-act="quiet">Chut, Lumi</button>`;
 document.body.appendChild(root);
 const bubble = root.querySelector('.lumi-bubble');
 const text = root.querySelector('.lumi-text');
@@ -159,7 +181,24 @@ menu.addEventListener('click', e => {
   if (act === 'calm') { document.documentElement.classList.toggle('calm'); say(LINES.calm); }
   if (act === 'game') location.href = 'casse.html';
   if (act === 'quiet') setQuiet(true);
+  if (act === 'break') import('./casse-site.js').then(m => m.startCasseSite());
+  if (act === 'tips') say(LINES.gameTips, { stay: 9000 });
+  if (act === 'slow') { document.dispatchEvent(new CustomEvent('lumi:slow')); say(LINES.gameSlow); }
+  if (act === 'sound') { document.dispatchEvent(new CustomEvent('lumi:sound')); say(LINES.gameSound); }
+  if (act === 'museum') location.href = 'index.html';
 });
+
+// Lumi reacts to what happens in the games
+const on = (ev, fn) => document.addEventListener(ev, fn);
+let hits = 0;
+on('cassesite:start', () => { hits = 0; say(LINES.breakStart); });
+on('cassesite:hit', () => { if (++hits === 8) say("Mon beau titre… il était en Fraunces italique, vous savez."); });
+on('cassesite:lost', () => say(LINES.breakLost));
+on('cassesite:won', () => say(LINES.breakWon));
+on('casse:lost', () => say(LINES.gameLost, { buttons: [['Oui, ralentis', () => { document.dispatchEvent(new CustomEvent('lumi:slow')); say(LINES.gameSlow); }], ['Non merci', () => { bubble.hidden = true; }]] }));
+on('casse:memory', () => say(LINES.gameMemory, { stay: 3500 }));
+on('casse:level', () => say(LINES.gameLevel));
+on('casse:over', () => say(LINES.gameOver));
 
 // context: which room is on screen?
 addEventListener('scroll', () => {
@@ -176,14 +215,14 @@ addEventListener('scroll', () => {
 
 // idle: offer help once in a while
 setInterval(() => {
-  if (!quiet && !tourTimer && bubble.hidden && performance.now() - lastScrollAt > 25000) {
+  if (!onGame && !quiet && !tourTimer && bubble.hidden && performance.now() - lastScrollAt > 25000) {
     lastScrollAt = performance.now();
     say(LINES.idle, { buttons: [['Visite guidée', startTour], ['Non merci', () => { bubble.hidden = true; }]] });
   }
 }, 2000);
 
 root.classList.toggle('sleeping', quiet);
-setTimeout(() => say(LINES.hello), 1200);
+if (!/#(demo|casse)$/.test(location.hash)) setTimeout(() => say(onGame ? LINES.gameHello : LINES.hello), 1200);
 
 // ---------- animation ----------
 const clock = new THREE.Clock();
