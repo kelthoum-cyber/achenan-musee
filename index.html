@@ -146,6 +146,16 @@
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
+<!-- loading screen: our coffee cup (défi Coffee Loading, see coffee-loading/) -->
+<script type="module">
+  import { createCoffeeLoader } from './coffee-loading/index.js';
+  if (!window.museumReady && location.hash !== '#demo') {
+    const loader = createCoffeeLoader({ label: 'Le musée se prépare' });
+    const t0 = performance.now(); // keep the cup on screen at least 1.5 s
+    addEventListener('museum:ready', () => setTimeout(() => loader.done(), Math.max(0, 1500 - (performance.now() - t0))), { once: true });
+    setTimeout(() => loader.done(), 15000); // never block the visit
+  }
+</script>
 <script type="module" src="main.js"></script>
 <script type="module" src="mascot.js"></script>
 <script type="module" src="casse-site.js"></script>

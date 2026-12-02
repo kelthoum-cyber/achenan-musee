@@ -1,0 +1,12 @@
+{
+  "name": "coffee-loading-achenan",
+  "version": "1.0.0",
+  "description": "Un loader animé en forme de tasse de café qui se remplit pendant le chargement. Zéro dépendance, accessible.",
+  "type": "module",
+  "main": "index.js",
+  "exports": "./index.js",
+  "files": ["index.js", "README.md", "demo.html"],
+  "keywords": ["loader", "loading", "coffee", "spinner", "web-component", "nuit-de-l-info"],
+  "author": "Équipe ACHENAN",
+  "license": "MIT"
+}

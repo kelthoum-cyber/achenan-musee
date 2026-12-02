@@ -410,6 +410,7 @@ function frame() {
   rooms.forEach(r => { r.update(t); r.holder.position.y = 0.3 + Math.sin(t * 0.6 + r.z) * 0.08; });
 
   composer.render();
+  if (!window.museumReady) { window.museumReady = true; dispatchEvent(new Event('museum:ready')); }
   requestAnimationFrame(frame);
 }
 frame();
