@@ -2,16 +2,16 @@
    and the camera flies through the museum as you scroll.
    Look: a museum at night. Real pigment colours, printed-label typography, no boxes. */
 :root {
-  --night: #0E1830;      /* page background, ink blue */
-  --dusk: #2E2342;       /* bottom of the sky, plum */
+  --night: #070B16;      /* page background, near-black night */
+  --dusk: #12131F;       /* bottom of the sky */
   --paper: #F3EDE2;      /* main text, warm paper white */
   --muted: #BDB5A8;      /* secondary text, warm grey */
-  --ochre: #E3A72F;      /* main accent (the team's moon, warmer) */
-  --vermilion: #E0533D;
-  --green: #3F9C7E;
-  --cobalt: #5B82E0;
+  --ochre: #D2A04C;      /* main accent (the team's moon, warmer) */
+  --vermilion: #C65A42;
+  --green: #5A9178;
+  --cobalt: #7090C8;
   --line: rgba(243, 237, 226, 0.25);
-  --moon: var(--ochre); --ink: var(--paper); --future: var(--green); --glass: rgba(14,24,48,.88); /* names used by the game page */
+  --moon: var(--ochre); --ink: var(--paper); --future: var(--green); --glass: rgba(5,8,16,.88); /* names used by the game page */
   --c: var(--ochre);     /* colour of the current room (set per room below) */
   --f-display: "Fraunces", Georgia, "Times New Roman", serif;
   --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
@@ -75,10 +75,10 @@ section {
 
 h1, h2 { font-family: var(--f-display); font-weight: 500; line-height: 1.02; margin: 0; text-wrap: balance; letter-spacing: -.01em; }
 .eyebrow { color: var(--ochre); margin-bottom: 1.2rem; }
-.lead { color: var(--paper); opacity: .85; font-size: 1.2rem; max-width: 33rem; margin: 1.4rem 0 2rem; text-shadow: 0 1px 12px rgba(14,24,48,.9); }
+.lead { color: var(--paper); opacity: .85; font-size: 1.2rem; max-width: 33rem; margin: 1.4rem 0 2rem; text-shadow: 0 1px 12px rgba(5,8,16,.9); }
 
 .hero-inner { max-width: 60rem; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.hero h1 { font-size: clamp(2.8rem, 9vw, 7rem); text-shadow: 0 2px 30px rgba(14,24,48,.8); }
+.hero h1 { font-size: clamp(2.8rem, 9vw, 7rem); text-shadow: 0 2px 30px rgba(5,8,16,.8); }
 .hero h1 em { font-style: italic; color: var(--ochre); }
 
 .btn {
@@ -94,19 +94,21 @@ h1, h2 { font-family: var(--f-display); font-weight: 500; line-height: 1.02; mar
 
 /* ---------- exhibits: text set straight on the scene, like a wall label ---------- */
 #salle-1 { --c: var(--vermilion); }
-#salle-2 { --c: var(--green); }
+#salle-2 { --c: var(--muted); }
 #salle-3 { --c: var(--ochre); }
 #salle-4 { --c: var(--cobalt); }
-#salle-5 { --c: var(--green); }
-#salle-6 { --c: var(--vermilion); }
+#salle-5 { --c: var(--vermilion); }
+#salle-6 { --c: var(--ochre); }
+#salle-7 { --c: var(--green); }
+#salle-8 { --c: var(--green); }
 
 /* a soft shadow on the text side keeps words readable without a box */
 .exhibit::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(90deg, rgba(14,24,48,.78) 0%, rgba(14,24,48,.45) 38%, rgba(14,24,48,0) 60%);
+  background: linear-gradient(90deg, rgba(5,8,16,.78) 0%, rgba(5,8,16,.45) 38%, rgba(5,8,16,0) 60%);
 }
 .exhibit:nth-of-type(odd) { justify-content: flex-end; }
-.exhibit:nth-of-type(odd)::before { background: linear-gradient(270deg, rgba(14,24,48,.78) 0%, rgba(14,24,48,.45) 38%, rgba(14,24,48,0) 60%); }
+.exhibit:nth-of-type(odd)::before { background: linear-gradient(270deg, rgba(5,8,16,.78) 0%, rgba(5,8,16,.45) 38%, rgba(5,8,16,0) 60%); }
 
 .card { position: relative; width: min(31rem, 100%); min-width: 0; padding-inline: clamp(0px, 3vw, 2.5rem); }
 .card .year {
@@ -123,7 +125,7 @@ h1, h2 { font-family: var(--f-display); font-weight: 500; line-height: 1.02; mar
 .card.future .year { -webkit-text-stroke: 1.5px var(--c); color: transparent; } /* outlined = not yet happened */
 
 .finale-inner { max-width: 46rem; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; }
-.finale h2 { font-size: clamp(2.6rem, 8vw, 5.6rem); text-shadow: 0 2px 30px rgba(14,24,48,.8); }
+.finale h2 { font-size: clamp(2.6rem, 8vw, 5.6rem); text-shadow: 0 2px 30px rgba(5,8,16,.8); }
 .finale h2 em { font-style: italic; color: var(--ochre); }
 
 .footer {
@@ -134,7 +136,7 @@ h1, h2 { font-family: var(--f-display); font-weight: 500; line-height: 1.02; mar
 /* phones: text sits at the bottom so the 3D object stays visible above */
 @media (max-width: 760px) {
   .exhibit, .exhibit:nth-of-type(odd) { justify-content: flex-start; align-items: flex-end; padding-bottom: 7.5rem; }
-  .exhibit::before, .exhibit:nth-of-type(odd)::before { background: linear-gradient(0deg, rgba(14,24,48,.9) 0%, rgba(14,24,48,.6) 45%, rgba(14,24,48,0) 70%); }
+  .exhibit::before, .exhibit:nth-of-type(odd)::before { background: linear-gradient(0deg, rgba(5,8,16,.9) 0%, rgba(5,8,16,.6) 45%, rgba(5,8,16,0) 70%); }
   .card { padding-inline: 0; }
   .topbar-tag { display: none; }
 }
@@ -202,7 +204,7 @@ html.big-text { font-size: 120%; }
 .cs-hud span:first-child { font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ochre); }
 .cs-hud b { font-family: var(--f-display); font-style: italic; font-size: 1.4rem; color: var(--paper); }
 .cs-quit { font: inherit; color: var(--paper); background: none; border: 1px solid var(--line); border-radius: 4px; padding: .3rem .6rem; cursor: pointer; }
-.cs-hint { position: absolute; left: 0; right: 0; top: 45%; text-align: center; font-family: var(--f-display); font-style: italic; font-size: 1.3rem; color: var(--paper); text-shadow: 0 2px 14px rgba(14,24,48,.9); padding-inline: 16px; }
+.cs-hint { position: absolute; left: 0; right: 0; top: 45%; text-align: center; font-family: var(--f-display); font-style: italic; font-size: 1.3rem; color: var(--paper); text-shadow: 0 2px 14px rgba(5,8,16,.9); padding-inline: 16px; }
 .cs-shard { position: absolute; border-radius: 1px; animation: cs-fly 1s cubic-bezier(.3,.6,.6,1) forwards; pointer-events: none; }
 @keyframes cs-fly { to { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; } }
 .cs-broken { transition: transform .7s cubic-bezier(.5,0,.9,.6), opacity .7s; transform: translateY(70vh) rotate(var(--rot, 15deg)); opacity: 0; }

@@ -16,7 +16,7 @@
   - Each <section class="exhibit"> is one room of the museum.
   - Change the texts between the tags.
   - data-shape = the 3D object shown next to the text. Choose one of:
-      dna, turbine, blackhole, brain, wave, city
+      dna, comet, blackhole, protein, mars, turbine, ocean, city
   - data-year = the year shown in the big counter.
   - Copy/paste a whole <section> to add a room. The 3D scene
     adds an object automatically.
@@ -46,62 +46,82 @@
     </div>
   </section>
 
-  <section class="exhibit" id="salle-1" data-shape="dna" data-year="2012" data-tip="Salle de la santé ! Avec CRISPR, on corrige l'ADN comme un texte. Regardez la double hélice tourner.">
+  <section class="exhibit" id="salle-1" data-shape="dna" data-year="2012" data-tip="Le premier patient soigné par CRISPR, c'est une patiente : Victoria Gray, en 2019. Avant, elle vivait avec des crises de douleur terribles.">
     <article class="card">
       <p class="year">2012</p>
       <p class="room">Salle de la santé</p>
-      <h2>Les ciseaux génétiques</h2>
-      <p>Emmanuelle Charpentier et Jennifer Doudna montrent qu'un outil de défense des bactéries, CRISPR, peut couper l'ADN à un endroit précis. On peut enfin réparer un gène comme on corrige une faute de frappe.</p>
-      <p class="fact">Prix Nobel de chimie 2020</p>
+      <h2>Corriger l'ADN comme un texte</h2>
+      <p>Emmanuelle Charpentier et Jennifer Doudna transforment une arme des bactéries contre les virus, CRISPR, en ciseaux capables de couper l'ADN à la lettre près. Sept ans plus tard, Victoria Gray, malade de la drépanocytose depuis l'enfance, est la première soignée grâce à eux. Fin 2023, le traitement est autorisé.</p>
+      <p class="fact">Nobel de chimie 2020, le premier partagé par deux femmes seules</p>
     </article>
   </section>
 
-  <section class="exhibit" id="salle-2" data-shape="turbine" data-year="2020" data-tip="Ça souffle ici ! En 2020, le soleil devient l'électricité la moins chère de l'histoire.">
+  <section class="exhibit" id="salle-2" data-shape="comet" data-year="2014" data-tip="Petit secret : la comète sent l'œuf pourri et l'amande amère. Les instruments l'ont « reniflée ».">
     <article class="card">
-      <p class="year">2020</p>
-      <p class="room">Salle du climat et de l'énergie</p>
-      <h2>Le vent et le soleil gagnent</h2>
-      <p>L'Agence internationale de l'énergie annonce que les meilleures centrales solaires produisent l'électricité la moins chère de l'histoire. Les éoliennes poussent partout, en mer comme sur terre.</p>
-      <p class="fact">Réel · rapport AIE 2020</p>
+      <p class="year">2014</p>
+      <p class="room">Salle de l'espace</p>
+      <h2>Se poser sur une comète</h2>
+      <p>Après dix ans de voyage, le petit robot Philae se pose sur la comète 67P, à 500 millions de kilomètres. Ses harpons ne se déclenchent pas : il rebondit deux fois et finit coincé à l'ombre d'une falaise. Il travaille 60 heures sur sa batterie, envoie ses données, puis s'endort. On ne retrouvera sa photo qu'en 2016.</p>
+      <p class="fact">Mission Rosetta · 12 novembre 2014</p>
     </article>
   </section>
 
-  <section class="exhibit" id="salle-3" data-shape="blackhole" data-year="2019" data-tip="Attention, ne vous approchez pas trop du trou noir. Il a fallu toute la Terre comme télescope pour le photographier.">
+  <section class="exhibit" id="salle-3" data-shape="blackhole" data-year="2019" data-tip="Les données étaient trop lourdes pour Internet. On a mis les disques durs dans des avions !">
     <article class="card">
       <p class="year">2019</p>
       <p class="room">Salle de l'espace</p>
       <h2>La première photo d'un trou noir</h2>
-      <p>Huit radiotélescopes reliés tout autour de la Terre forment un télescope géant. Ils photographient l'ombre du trou noir de la galaxie M87, à 55 millions d'années-lumière.</p>
+      <p>Huit radiotélescopes, du Groenland au pôle Sud, s'unissent pour former un télescope de la taille de la Terre. Ils photographient l'ombre d'un trou noir de 6,5 milliards de soleils, à 55 millions d'années-lumière. Les données pesaient 5 millions de gigaoctets : elles ont voyagé en avion, sur des disques durs.</p>
       <p class="fact">Event Horizon Telescope · 10 avril 2019</p>
     </article>
   </section>
 
-  <section class="exhibit" id="salle-4" data-shape="brain" data-year="2020" data-tip="Une cousine à moi ! Une IA qui aide les chercheurs au lieu de les remplacer.">
+  <section class="exhibit" id="salle-4" data-shape="protein" data-year="2020" data-tip="Une IA qui ne remplace personne : elle fait gagner des années aux chercheurs. Les couleurs montrent à quel point elle est sûre d'elle.">
     <article class="card">
       <p class="year">2020</p>
       <p class="room">Salle de l'intelligence artificielle</p>
-      <h2>L'IA qui plie les protéines</h2>
-      <p>AlphaFold prédit la forme 3D des protéines en quelques minutes, un problème qui bloquait la biologie depuis 50 ans. Les chercheurs du monde entier gagnent des années de travail.</p>
-      <p class="fact">Prix Nobel de chimie 2024</p>
+      <h2>L'IA qui devine la forme du vivant</h2>
+      <p>Une protéine est une chaîne qui se replie sur elle-même, et sa forme décide de son rôle. Trouver cette forme pouvait prendre des années de laboratoire. AlphaFold la prédit en quelques minutes. En 2022, plus de 200 millions de protéines sont publiées gratuitement pour tous les chercheurs du monde.</p>
+      <p class="fact">Nobel de chimie 2024 · bleu = sûr, orange = incertain</p>
     </article>
   </section>
 
-  <section class="exhibit" id="salle-5" data-shape="wave" data-year="2034" data-tip="On entre dans les souvenirs du futur. Les cartes bleues racontent ce qui n'est pas encore arrivé.">
+  <section class="exhibit" id="salle-5" data-shape="mars" data-year="2021" data-tip="Ingenuity transportait un bout de tissu de l'avion des frères Wright, celui du premier vol de 1903.">
+    <article class="card">
+      <p class="year">2021</p>
+      <p class="room">Salle de l'espace</p>
+      <h2>Le premier vol sur une autre planète</h2>
+      <p>Ingenuity, un hélicoptère de 1,8 kg, décolle sur Mars, où l'air est cent fois plus léger que sur Terre. Il devait voler cinq fois. Il a volé 72 fois, pendant presque trois ans. Sous ses panneaux solaires, il portait un morceau de tissu de l'avion des frères Wright.</p>
+      <p class="fact">NASA · 19 avril 2021</p>
+    </article>
+  </section>
+
+  <section class="exhibit" id="salle-6" data-shape="turbine" data-year="2023" data-tip="En 2023, la Chine a installé autant de panneaux solaires que le monde entier l'année d'avant.">
+    <article class="card">
+      <p class="year">2023</p>
+      <p class="room">Salle du climat et de l'énergie</p>
+      <h2>L'année où le soleil a accéléré</h2>
+      <p>Le monde ajoute 510 gigawatts d'énergie renouvelable en un an, 50 % de plus que l'année précédente. Les trois quarts viennent du solaire, devenu l'électricité la moins chère jamais produite. La même année, presque 200 pays s'engagent à tripler les renouvelables d'ici 2030.</p>
+      <p class="fact">Agence internationale de l'énergie · rapport 2024</p>
+    </article>
+  </section>
+
+  <section class="exhibit" id="salle-7" data-shape="ocean" data-year="2034" data-tip="On entre dans les souvenirs du futur. Le traité de la haute mer existe vraiment depuis 2023, la suite reste à écrire.">
     <article class="card future">
       <p class="year">2034</p>
       <p class="room">Salle de l'océan</p>
       <h2>Le retour des coraux</h2>
-      <p>Des récifs imprimés en 3D et des surfeurs-capteurs mesurent l'eau toute l'année. Pour la première fois, la surface des coraux vivants augmente au lieu de diminuer.</p>
-      <p class="fact">Souvenir du futur</p>
+      <p>Grâce au traité de la haute mer, signé en 2023, 30 % des océans sont enfin protégés. Des coraux élevés en laboratoire, plus résistants à la chaleur, sont replantés par des plongeurs bénévoles. Pour la première fois depuis les années 1980, la surface de corail vivant augmente.</p>
+      <p class="fact">Souvenir du futur · le traité, lui, est bien réel</p>
     </article>
   </section>
 
-  <section class="exhibit" id="salle-6" data-shape="city" data-year="2046" data-tip="2046, chez moi ! Une ville qui produit plus qu'elle ne consomme.">
+  <section class="exhibit" id="salle-8" data-shape="city" data-year="2046" data-tip="2046, chez moi ! Ici, les enfants vont à l'école à pied et les toits nourrissent le quartier.">
     <article class="card future">
       <p class="year">2046</p>
       <p class="room">Salle des liens humains</p>
       <h2>La ville qui respire</h2>
-      <p>Toits-jardins, énergie partagée entre voisins, rues rendues aux piétons. Une ville produit plus d'énergie et de nourriture qu'elle n'en consomme, et ouvre ses plans à toutes et tous.</p>
+      <p>Plus une goutte de pétrole ne brûle dans la ville. Les toits sont des potagers, les rues appartiennent aux enfants et aux vélos, le tram passe toutes les trois minutes. L'été, les arbres plantés en 2026 rafraîchissent les places de quatre degrés. Les voisins partagent leur énergie comme on prête du sel.</p>
       <p class="fact">Souvenir du futur</p>
     </article>
   </section>
