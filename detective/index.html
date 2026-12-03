@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0a0d">
+<title>Commissaire Turing</title>
+<meta name="description" content="Le commissaire Turing, chat détective du Musée du Futur, vous interroge pour savoir si vous êtes humain ou IA. Défi To IA or not to BE, équipe ACHENAN, Nuit de l'Info 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Special+Elite&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="back" href="../">← Musée</a>
+  <p class="bar-title">Humain <em>ou</em> IA ?</p>
+  <button id="quit" class="quit" hidden>Je garde le silence</button>
+</header>
+
+<main class="room">
+  <!-- the office: rain on the window, the lamp, the commissaire (a black cat in a hat) -->
+  <section class="office" aria-hidden="true">
+    <div class="window"><div class="rain"></div></div>
+    <div class="lamp"><span></span></div>
+    <svg class="cat" viewBox="0 0 200 220">
+      <g class="tail"><path d="M150 190 C190 180 195 140 178 120" fill="none" stroke="#050506" stroke-width="10" stroke-linecap="round"/></g>
+      <path d="M60 220 C55 170 70 140 100 138 C130 140 145 170 140 220 Z" fill="#0a0a0c"/>
+      <path d="M78 150 L100 175 L122 150 L118 220 L82 220 Z" fill="#1d1a16"/>
+      <ellipse cx="100" cy="104" rx="46" ry="40" fill="#0a0a0c"/>
+      <path d="M62 86 L58 44 L88 70 Z M138 86 L142 44 L112 70 Z" fill="#0a0a0c"/>
+      <path d="M44 66 C60 58 140 58 156 66 L150 74 C130 70 70 70 50 74 Z" fill="#141210"/>
+      <path d="M66 66 C68 34 132 34 134 66 Z" fill="#141210"/>
+      <rect x="66" y="58" width="68" height="7" fill="#6e2a1c"/>
+      <g class="eyes"><ellipse class="eye" cx="82" cy="104" rx="10" ry="9"/><ellipse class="eye" cx="118" cy="104" rx="10" ry="9"/>
+        <ellipse class="pupil" cx="82" cy="104" rx="2.2" ry="7"/><ellipse class="pupil" cx="118" cy="104" rx="2.2" ry="7"/></g>
+      <path d="M95 122 L100 126 L105 122" fill="none" stroke="#2a2522" stroke-width="2"/>
+      <g stroke="#3a3530" stroke-width="1.2"><path d="M70 122 L40 116"/><path d="M70 126 L40 128"/><path d="M130 122 L160 116"/><path d="M130 126 L160 128"/></g>
+    </svg>
+    <div class="desk"></div>
+    <div class="gauge"><span class="gauge-label">Suspicion d'IA</span><span class="gauge-track"><span id="gaugeFill"></span></span><span id="gaugeNum">50 %</span></div>
+  </section>
+
+  <section class="talk">
+    <canvas id="poly" class="poly" aria-label="Polygraphe : il trace votre rythme de frappe et la suspicion"></canvas>
+    <ol id="log" class="log" aria-live="polite"></ol>
+
+    <div id="start" class="start">
+      <p class="eyebrow">Défi To IA or not to BE · Musée du Futur</p>
+      <h1>Le commissaire <em>Turing</em> vous attend.</h1>
+      <p>Sept questions. Il observe ce que vous dites, mais surtout comment vous le dites. À la fin, son verdict : humain, ou IA ?</p>
+      <p class="small">Vous pouvez répondre vous-même, coller la réponse d'une IA, ou laisser notre robot répondre. Vous pouvez partir quand vous voulez. Rien n'est envoyé ni enregistré.</p>
+      <button id="go" class="btn">Entrer dans le bureau</button>
+    </div>
+
+    <form id="form" class="ask" autocomplete="off" hidden>
+      <label class="sr" for="a">Votre réponse</label>
+      <textarea id="a" rows="2" dir="auto" placeholder="Votre réponse…" enterkeyhint="send"></textarea>
+      <div class="ask-row">
+        <button type="button" id="robot" class="ghost">🤖 Faire répondre un robot</button>
+        <span class="count" id="step">1/7</span>
+        <button class="btn">Répondre</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- final file -->
+<dialog id="verdict" class="verdict" aria-labelledby="v-title">
+  <p class="stamp" id="stamp">HUMAIN</p>
+  <p class="eyebrow">Dossier n° <span id="caseNo"></span> · Commissaire Turing</p>
+  <h2 id="v-title"></h2>
+  <p id="vText" class="v-text"></p>
+  <p class="v-prob"><span>Probabilité d'IA</span><b id="vProb"></b></p>
+  <p class="eyebrow">Les indices, du plus lourd au plus léger</p>
+  <ol id="evidence" class="evidence"></ol>
+  <p class="small">Méthode : chaque indice ajoute ou retire des points (en « logit »), puis une fonction sigmoïde les transforme en probabilité. Aucun texte ne quitte votre appareil.</p>
+  <div class="cta"><button id="again" class="btn">Nouvel interrogatoire</button><a class="ghost" href="../">Retour au musée</a></div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
