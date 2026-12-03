@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<title>Lumi de poche</title>
+<meta name="description" content="Lumi, la guide du Musée du Futur, en version de poche : une IA frugale qui répond en français et en arabe, sans Internet, sans serveur, en quelques millisecondes. Équipe ACHENAN, Nuit de l'Info 2026.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%23D2A04C'/%3E%3C/svg%3E">
+<!-- fonts are optional: if offline, the system fonts take over -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="back" href="../">← Musée</a>
+  <p class="net" id="net"><span class="dot"></span><span id="netText">…</span></p>
+  <div class="tools" role="toolbar" aria-label="Réglages">
+    <button id="bigger" aria-pressed="false" title="Agrandir le texte">A+</button>
+    <button id="simple" aria-pressed="false">Phrases simples</button>
+    <button id="voice" aria-pressed="false" title="Lire les réponses à voix haute">🔊 <span class="vis-label">Voix</span></button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="mind" aria-label="La mémoire de Lumi">
+    <canvas id="mind" aria-hidden="true"></canvas>
+    <div class="mind-text">
+      <p class="eyebrow">IA frugale · hors-ligne · FR / عربي</p>
+      <h1>Lumi <em>de poche</em></h1>
+      <p class="lead">Chaque étoile est une fiche de ma mémoire. Quand vous posez une question, vous voyez laquelle s'allume, et pourquoi.</p>
+    </div>
+    <dl class="meter" aria-label="Ce que consomme Lumi">
+      <div><dt>Poids total</dt><dd id="mWeight">≈ 40 Ko</dd></div>
+      <div><dt>Requêtes réseau</dt><dd id="mNet">0</dd></div>
+      <div><dt>Dernière réponse</dt><dd id="mMs">–</dd></div>
+      <div><dt>Fiches</dt><dd id="mCards">–</dd></div>
+    </dl>
+  </section>
+
+  <section class="chat" aria-label="Conversation avec Lumi">
+    <ol id="log" class="log" aria-live="polite"></ol>
+    <div class="chips" id="chips" aria-label="Questions proposées"></div>
+    <form id="form" class="ask" autocomplete="off">
+      <label class="sr" for="q">Votre question</label>
+      <input id="q" dir="auto" placeholder="Posez une question… اطرح سؤالا" enterkeyhint="send">
+      <button class="send" aria-label="Envoyer">➤</button>
+    </form>
+
+    <!-- Plan B: if the AI can't start, the visitor still gets help (Copilote Responsable: service continuity) -->
+    <details class="planb" id="planb">
+      <summary>Plan B : les réponses essentielles, sans IA</summary>
+      <dl>
+        <dt>Le musée est-il gratuit ?</dt><dd>Oui, gratuit et ouvert jour et nuit, puisqu'il est en ligne.</dd>
+        <dt>Je vois mal / je ne peux pas utiliser la souris.</dt><dd>Tout se commande au clavier (Tab, Entrée) ; le zoom du navigateur et les lecteurs d'écran sont respectés.</dd>
+        <dt>Par où commencer ?</dt><dd>Salle 2, la comète (2014), puis Mars (2021) : deux histoires courtes et étonnantes.</dd>
+        <dt>هل المتحف مجاني؟</dt><dd>نعم، مجاني ومفتوح دائما لأنه على الإنترنت.</dd>
+      </dl>
+    </details>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+<script>
+  // if the module can't load at all (very old browser), open Plan B
+  setTimeout(function () { if (!window.lumiReady) { var p = document.getElementById('planb'); p.open = true; p.classList.add('alone'); } }, 2500);
+</script>
+</body>
+</html>
