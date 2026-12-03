@@ -52,7 +52,7 @@ const full = {
       cols += `<rect x="${x}" y="168" width="22" height="118" fill="url(#col)"/><path d="M${x + 7} 172v110M${x + 15} 172v110" stroke="#b3a27c" stroke-width="1"/><rect x="${x - 4}" y="160" width="30" height="9" fill="#e9dcc0"/>`;
     }
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Façade du musée la nuit, colonnes et porte éclairée">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e1a"/><stop offset="1" stop-color="#26213a"/></linearGradient>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f57"/><stop offset=".7" stop-color="#c2185b"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
 <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#cdbb92"/><stop offset=".5" stop-color="#f3e8cf"/><stop offset="1" stop-color="#b9a679"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#d39b2a" stop-opacity="0"/></radialGradient></defs>
 <rect width="480" height="360" fill="url(#sky)"/>${stars(46, 150)}
@@ -68,7 +68,7 @@ const full = {
   crispr() {
     const h = helix();
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Double hélice d'ADN coupée par des ciseaux">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1218"/><stop offset="1" stop-color="#10131f"/></linearGradient></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2cbf"/><stop offset="1" stop-color="#ff4d5a"/></linearGradient></defs>
 <rect width="480" height="360" fill="url(#bg)"/><g fill="none" stroke="#d4462c" opacity=".18" stroke-width="2"><circle cx="80" cy="70" r="46"/><circle cx="420" cy="300" r="70"/><circle cx="430" cy="60" r="24"/></g>
 <g class="drift"><g stroke-width="4" stroke-linecap="round" opacity=".85">${h.rungs}</g>
 <path d="${h.a}" fill="none" stroke="#efe6d2" stroke-width="7" stroke-linecap="round"/>
@@ -93,7 +93,7 @@ const full = {
     const cs = ['#1f4fd8', '#3b8bdb', '#6cc3e8', '#f2c14e', '#e07b39'];
     const beads = c.pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i % 5 ? 5 : 8}" fill="${cs[Math.min(4, Math.floor(Math.abs(Math.sin(i * 0.7)) * 5))]}"/>`).join('');
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Chaîne de protéine repliée, colorée selon la confiance de la prédiction">
-<rect width="480" height="360" fill="#0d1226"/>
+<rect width="480" height="360" fill="#14206e"/>
 <g stroke="#1c2547">${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 48} 0v360M0 ${i * 36}h480"/>`).join('')}</g>
 <g class="drift"><path d="${c.d}" fill="none" stroke="#efe6d2" stroke-width="10" stroke-linejoin="round" opacity=".25"/>
 <path d="${c.d}" fill="none" stroke="#6cc3e8" stroke-width="3" stroke-linejoin="round"/>${beads}</g>
@@ -123,7 +123,7 @@ ${turb(290, 120, 1, 1)}${turb(380, 150, .75, 2)}${turb(440, 176, .5, 1)}${panels
       for (let k = y + 14; k < 290; k += 22) win += `<rect x="${x + 8}" y="${k}" width="9" height="11"/><rect x="${x + w - 17}" y="${k}" width="9" height="11"${rnd() > .5 ? ' class="tw"' : ''}/>`;
     }
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Ville de 2046 avec jardins sur les toits et tram">
-<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1430"/><stop offset="1" stop-color="#8a4f9e"/></linearGradient></defs>
+<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0ca3"/><stop offset="1" stop-color="#f15bb5"/></linearGradient></defs>
 <rect width="480" height="360" fill="url(#v)"/>${b}<g fill="#ffd98a">${win}</g>
 <rect y="300" width="480" height="60" fill="#1b1430"/><path d="M0 318h480" stroke="#a9a08c" stroke-width="2"/>
 <g class="tram"><rect x="-150" y="296" width="140" height="22" rx="8" fill="#efe6d2"/><path d="M-140 302h120" stroke="#2f9e83" stroke-width="7"/></g></svg>`;
@@ -141,12 +141,12 @@ const line = {
 
 // Niveau 2 : une seule forme en CSS (background), aucune balise SVG.
 const emblem = {
-  accueil: 'clip-path:polygon(50% 10%,95% 40%,95% 90%,5% 90%,5% 40%);background:repeating-linear-gradient(90deg,var(--a) 0 12%,transparent 0 20%)',
-  crispr: 'background:repeating-linear-gradient(90deg,var(--a) 0 6px,transparent 0 18px);border-radius:40%/10%;transform:skewY(-12deg)',
-  'trou-noir': 'border-radius:50%;background:radial-gradient(#000 38%,var(--a) 42%,transparent 70%)',
-  alphafold: 'border-radius:50%;background:conic-gradient(var(--a),#e07b39,#f2c14e,var(--a))',
-  soleil: 'border-radius:50%;background:radial-gradient(#ffd166 30%,transparent 32%),repeating-conic-gradient(var(--a) 0 8deg,transparent 0 30deg)',
-  ville: 'background:linear-gradient(transparent 60%,var(--a) 0),linear-gradient(90deg,var(--a) 0 15%,transparent 0 22%,var(--a) 0 40%,transparent 0 48%,var(--a) 0 70%,transparent 0 78%,var(--a) 0)'
+  accueil: 'clip-path:polygon(50% 10%,95% 40%,95% 90%,5% 90%,5% 40%);background:repeating-linear-gradient(90deg,var(--c) 0 12%,transparent 0 20%)',
+  crispr: 'background:repeating-linear-gradient(90deg,var(--c) 0 6px,transparent 0 18px);border-radius:40%/10%;transform:skewY(-12deg)',
+  'trou-noir': 'border-radius:50%;background:radial-gradient(#000 38%,var(--c) 42%,transparent 70%)',
+  alphafold: 'border-radius:50%;background:conic-gradient(var(--c),#e07b39,#f2c14e,var(--c))',
+  soleil: 'border-radius:50%;background:radial-gradient(#ffd166 30%,transparent 32%),repeating-conic-gradient(var(--c) 0 8deg,transparent 0 30deg)',
+  ville: 'background:linear-gradient(transparent 60%,var(--c) 0),linear-gradient(90deg,var(--c) 0 15%,transparent 0 22%,var(--c) 0 40%,transparent 0 48%,var(--c) 0 70%,transparent 0 78%,var(--c) 0)'
 };
 
 module.exports = {
