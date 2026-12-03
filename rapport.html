@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rapport — Data Detective</title>
+<meta name="description" content="Rapport du défi Data Detective (BGH Experts & Conseils), Nuit de l'Info 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%84%3C/text%3E%3C/svg%3E">
+<style>
+@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-800-normal.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'IBM Plex Mono'; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+:root { --ink: #22201c; --muted: #5c564b; --paper: #f7f1e5; --red: #b63c17; --green: #2f7a55; --line: #ddd3c0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 'Atkinson Hyperlegible', system-ui, sans-serif; }
+main { max-width: 820px; margin: 0 auto; padding: 40px 20px 60px; }
+.kicker { font: 13px 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin: 0; }
+h1 { font: 800 clamp(30px, 6vw, 46px)/1.05 'Fraunces', Georgia, serif; margin: 6px 0 10px; }
+h2 { font: 800 24px 'Fraunces', Georgia, serif; margin: 36px 0 10px; padding-top: 14px; border-top: 2px solid var(--ink); }
+h3 { font-size: 17px; margin: 20px 0 6px; }
+code { font: 14px 'IBM Plex Mono', monospace; background: #ece3d1; padding: 1px 5px; border-radius: 3px; }
+a { color: var(--red); }
+.lead { font-size: 18px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font: 13px 'IBM Plex Mono', monospace; color: var(--muted); font-weight: 400; }
+td.ok { color: var(--green); font-weight: 700; white-space: nowrap; }
+.num { font: 800 22px 'Fraunces', Georgia, serif; }
+.box { border-left: 4px solid var(--red); background: #fff9ee; padding: 12px 16px; margin: 14px 0; }
+.tablewrap { overflow-x: auto; }
+ul { padding-left: 20px; }
+@media print { body { background: #fff; font-size: 12.5px; } main { padding: 0; max-width: none; } h2 { break-after: avoid; } .noprint { display: none; } }
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Nuit de l'Info 2026 · Défi Data Detective · BGH Experts &amp; Conseils</p>
+<h1>Peut-on faire confiance à ce résultat ?</h1>
+<p class="lead">Rapport de l'équipe ACHENAN, intégré au <b>Musée des réussites de l'Humanité</b> (sujet national). Application : <a href="./">L'affaire du siège fantôme</a>. Code : <a href="https://github.com/kelthoum-cyber/achenan-musee">github.com/kelthoum-cyber/achenan-musee</a>.</p>
+
+<h2>1. Le résultat choisi</h2>
+<p>L'application affiche le nombre de <b>places libres</b> pour la prochaine <b>visite guidée du Musée des réussites de l'Humanité</b> (sujet national 2026, 40 places dans l'auditorium) : <span class="num">12</span>. C'est le chiffre que voit un visiteur avant de réserver. Ce chiffre est calculé par une règle simple : <code>capacité − nombre de lignes de réservation</code>. Le problème : une ligne n'est pas toujours une vraie réservation.</p>
+<p>Nous avons volontairement gardé <b>un seul résultat</b>, comme le demande le défi, et nous l'avons rendu visible en 3D : chaque siège de la salle est une place, chaque ligne de réservation est un pion assis, les places libres brillent en vert et les lignes suspectes passent en rouge.</p>
+
+<h2>2. Les éléments attendus, point par point</h2>
+<div class="tablewrap"><table>
+<thead><tr><th>Élément attendu</th><th>Ce que l'utilisateur fait dans l'application</th><th></th></tr></thead>
+<tbody>
+<tr><td><b>Voir les données sources ou la règle de calcul</b></td><td>Onglet <b>1 · Sources</b> : la règle de l'application et la règle vérifiée côte à côte, avec le calcul chiffré (<code>40 − 28 lignes = 12</code> et <code>40 − 25 réservations valides = 15</code>), puis le tableau brut des 28 lignes. Les lignes suspectes et retirées sont marquées. Le survol d'un pion en 3D affiche aussi sa ligne.</td><td class="ok">✓ fait</td></tr>
+<tr><td><b>Rejouer un cas d'incohérence et comparer le résultat initial et le résultat estimé après correction</b></td><td>Onglet <b>2 · Indices</b> : bouton <b>▶ Rejouer le cas</b> sur chaque anomalie. Les pions concernés clignotent dans la salle, les lignes clignotent dans le tableau, et un encart compare « sans cette correction » et « avec la correction » (ex. <b>12 → 13</b>), avec l'effet expliqué. Le <b>labo</b> permet d'injecter un nouveau doublon pour rejouer un cas inédit.</td><td class="ok">✓ fait</td></tr>
+<tr><td><b>Accepter la correction ou laisser l'anomalie signalée ; le choix et sa raison restent consultables</b></td><td>Sous chaque indice : choix <b>Accepter la correction</b> ou <b>Laisser l'anomalie signalée</b>, avec une <b>raison obligatoire</b>. La décision s'affiche sur la carte, le chiffre principal se met à jour, et l'onglet <b>3 · Journal</b> garde chaque action datée (rejeu, décision, annulation) avec avant/après et raison. Le journal survit au rechargement et s'exporte en JSON.</td><td class="ok">✓ fait</td></tr>
+</tbody></table></div>
+
+<h2>3. Les trois anomalies et leur effet</h2>
+<p>Les anomalies ne sont pas écrites à la main dans l'interface : trois <b>détecteurs</b> (fonctions JavaScript dans <code>app.js</code>) lisent les données à chaque changement.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Détecteur</th><th>Règle</th><th>Cas trouvé</th><th>Effet</th></tr></thead>
+<tbody>
+<tr><td>Doublon</td><td>Même e-mail une fois nettoyé (espaces et majuscules ignorés) = même personne</td><td>R-018 répète R-017 (Fatou Kane, 4 s d'écart : double clic)</td><td>+1 place</td></tr>
+<tr><td>Annulation comptée</td><td>Une ligne « annulée » n'occupe pas de siège</td><td>R-011 (Sarah Leroy)</td><td>+1 place</td></tr>
+<tr><td>Donnée manquante</td><td>Une ligne sans nom ni e-mail ne correspond à personne</td><td>R-021 (formulaire vide)</td><td>+1 place</td></tr>
+</tbody></table></div>
+<p>Résultat : <span class="num">12</span> affichées à l'origine, <span class="num">15</span> si toutes les corrections sont acceptées. Le cas du doublon reprend exactement l'exemple du défi (12 affichées, 13 attendues).</p>
+<div class="box">Le chiffre principal n'est corrigé <b>que</b> pour les anomalies acceptées. Tant qu'une anomalie reste signalée, un badge rouge le dit (« 2 anomalies non corrigées ») : l'utilisateur sait toujours si le chiffre qu'il lit est vérifié.</div>
+
+<h2>4. Traçabilité</h2>
+<ul>
+<li>Chaque entrée du journal contient : date et heure, action, anomalie concernée (identifiants des lignes), résultat avant et après, raison saisie.</li>
+<li>Une décision peut être annulée (« Revenir sur la décision ») ; l'annulation est elle-même journalisée avec l'ancienne décision.</li>
+<li>Le journal est conservé dans le navigateur (<code>localStorage</code>) et exportable en JSON pour être archivé ou transmis.</li>
+</ul>
+
+<h2>5. Tests et débogage</h2>
+<p>Scénario automatisé (Playwright, Chromium) exécuté à chaque modification : ouverture, rejeu, acceptation, signalement, injection d'un doublon, journal, rechargement, affichage mobile 390 px.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Vérification</th><th>Attendu</th><th>Obtenu</th></tr></thead>
+<tbody>
+<tr><td>Chiffre au départ / corrigé estimé / anomalies</td><td>12 / 15 / 3</td><td class="ok">12 / 15 / 3</td></tr>
+<tr><td>Rejeu du doublon</td><td>comparaison 12 → 13</td><td class="ok">12 → 13</td></tr>
+<tr><td>Correction acceptée</td><td>chiffre affiché 13, 2 anomalies restantes</td><td class="ok">13, 2 restantes</td></tr>
+<tr><td>Anomalie signalée (annulation)</td><td>chiffre inchangé (13)</td><td class="ok">13</td></tr>
+<tr><td>Doublon injecté dans le labo</td><td>détecté automatiquement (4 indices)</td><td class="ok">4 indices</td></tr>
+<tr><td>Journal après rechargement</td><td>5 entrées conservées</td><td class="ok">5</td></tr>
+<tr><td>Largeur mobile (390 px)</td><td>pas de défilement horizontal</td><td class="ok">390 px</td></tr>
+<tr><td>Erreurs JavaScript</td><td>aucune</td><td class="ok">aucune</td></tr>
+</tbody></table></div>
+<h3>Bugs trouvés et corrigés</h3>
+<ul>
+<li>Si la bibliothèque 3D ne se chargeait pas (réseau filtré), toute l'enquête plantait (<code>DDScene is not defined</code>) et le bouton « Rejouer » ne journalisait plus rien. Correction : la 3D est optionnelle, l'enquête fonctionne sans elle, et three.js est hébergé sur le site au lieu d'un CDN.</li>
+<li>Contraste insuffisant des boutons rouges (3,8:1). Correction : rouge plus profond (≥ 4,5:1, norme WCAG AA).</li>
+<li>Favicon manquant (erreur 404 dans la console). Correction : favicon intégré.</li>
+</ul>
+
+<h2>6. Audit de performance</h2>
+<p>Mesures faites avec <b>Lighthouse 12</b> (Chromium, profils « mobile » avec 4G lente et processeur ralenti ×4, et « ordinateur »), sur le site servi compressé comme sur GitHub Pages, et un test de fluidité de la 3D (images par seconde sur 5 s) sur un <b>téléphone milieu de gamme simulé</b> (412×915, processeur ralenti ×4). L'environnement de test n'a <b>pas de carte graphique</b> : la 3D y est calculée par le processeur, ce qui est le pire cas.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Mesure</th><th>Premières mesures</th><th>Avant l'audit</th><th>Après l'audit</th></tr></thead>
+<tbody>
+<tr><td>Lighthouse Performance, ordinateur</td><td>55</td><td>78</td><td class="ok">89</td></tr>
+<tr><td>Lighthouse Performance, mobile</td><td>47</td><td>70</td><td class="ok">74</td></tr>
+<tr><td>Temps de blocage total (TBT), mobile</td><td>6,9 s</td><td>4,6 s</td><td class="ok">1,4 s</td></tr>
+<tr><td>Temps de blocage total (TBT), ordinateur</td><td>17,7 s</td><td>0,54 s</td><td class="ok">0,28 s</td></tr>
+<tr><td>Premier affichage (FCP) ordinateur / mobile</td><td>0,8 s / 2,3 s</td><td>0,3 s / 1,2 s</td><td class="ok">0,3 s / 1,4 s</td></tr>
+<tr><td>Décalage de mise en page (CLS)</td><td>0,22</td><td>0,001</td><td class="ok">0,001</td></tr>
+<tr><td>3D sur téléphone milieu de gamme</td><td>—</td><td>35 i/s</td><td class="ok">57 i/s (médiane 16,7 ms)</td></tr>
+<tr><td>Poids total transféré</td><td>—</td><td>247 Kio</td><td class="ok">250 Kio</td></tr>
+<tr><td>Accessibilité / Bonnes pratiques / SEO</td><td>96 / 96 / 100</td><td>100 / 100 / 100</td><td class="ok">100 / 100 / 100</td></tr>
+</tbody></table></div>
+<p>Sur 250 Kio, la bibliothèque 3D en pèse 131 et n'est chargée <b>qu'après</b> l'affichage du chiffre : l'enquête est utilisable dès le premier affichage.</p>
+<h3>Ce que l'audit a trouvé et ce que nous avons corrigé</h3>
+<ul>
+<li><b>Bug de qualité adaptative</b> : au démarrage, la compilation des shaders rendait les premières images lentes, et la scène se mettait en mode « appareil très lent » même sur un ordinateur rapide. Correction : 1 s de chauffe ignorée, puis décision sur la <b>médiane</b> de 20 images (insensible aux pics).</li>
+<li><b>Éclairage trop coûteux</b> : matériaux physiques (PBR) remplacés par des matériaux Lambert, calculés par sommet ; même rendu sur ces formes simples, beaucoup moins de calcul par pixel. Sièges et dossiers partagent un seul shader.</li>
+<li><b>Travail inutile au démarrage</b> : seuls le chiffre et l'onglet ouvert sont dessinés ; le tableau des sources et le journal sont construits à leur ouverture.</li>
+<li>Déjà en place : 3D chargée en différé, 40 sièges dessinés en 3 appels (InstancedMesh), survol calculé seulement quand la souris bouge, rendu en pause quand la salle est hors écran, polices hébergées et préchargées, aucun service tiers.</li>
+</ul>
+<p><b>Limite connue</b> : sur mobile, la première image 3D demande la compilation des shaders (une tâche d'environ 0,6 s dans le test ralenti ×4 sans carte graphique). Elle arrive après l'affichage du chiffre et ne bloque pas la lecture ; sur un vrai téléphone, la carte graphique la réduit fortement.</p>
+
+<h2>7. Accessibilité</h2>
+<ul>
+<li>Tout ce que montre la 3D existe aussi en texte (tableau, indices, journal) : l'enquête se fait entièrement au clavier ou avec un lecteur d'écran.</li>
+<li>Le chiffre principal est annoncé à chaque changement (<code>aria-live</code>), police Atkinson Hyperlegible, contraste AA, animations coupées si l'utilisateur le demande (<code>prefers-reduced-motion</code>).</li>
+</ul>
+
+<h2>8. Intégration au projet national et technologies</h2>
+<p>Le musée propose des visites guidées : le compteur de places est le résultat le plus regardé par les visiteurs, et le plus facile à fausser (double clic, annulation, formulaire vide). L'enquête se branche sur ce compteur : la page du musée affiche le chiffre avec son badge (« vérifié » ou « anomalies non corrigées ») et un lien « Vérifier ce chiffre ».</p>
+<p>HTML, CSS, JavaScript sans framework, three.js r128 (MIT), polices sous licence OFL. Aucune IA, aucun serveur : le site est statique sur GitHub Pages. Pour brancher l'enquête sur un autre résultat du projet, il suffit de remplacer <code>data.js</code> (une capacité et une liste de lignes) ; les détecteurs, la 3D et le journal se recalculent seuls.</p>
+<p class="noprint"><a href="./">← Retour à l'enquête</a></p>
+</main>
+</body>
+</html>
