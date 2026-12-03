@@ -1,6 +1,6 @@
 # ACHENAN · Nuit de l'Info 2026 · Défi EROOM
 
-Le Musée des réussites 2006-2046, en version qui s'allège : chaque salle visitée pèse au moins un tiers de moins que la précédente, jusqu'au seuil de 2 ko.
+Le Musée des réussites 2006-2046, en version qui s'allège : chaque salle visitée pèse au moins un tiers de moins que la précédente, jusqu'au seuil de 1,9 ko.
 
 - Site : https://kelthoum-cyber.github.io/achenan-musee/
 - Rapport : [RAPPORT.md](RAPPORT.md)

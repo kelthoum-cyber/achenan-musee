@@ -52,7 +52,7 @@ const full = {
       cols += `<rect x="${x}" y="168" width="22" height="118" fill="url(#col)"/><path d="M${x + 7} 172v110M${x + 15} 172v110" stroke="#b3a27c" stroke-width="1"/><rect x="${x - 4}" y="160" width="30" height="9" fill="#e9dcc0"/>`;
     }
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Façade du musée la nuit, colonnes et porte éclairée">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0f57"/><stop offset=".7" stop-color="#c2185b"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070B16"/><stop offset="1" stop-color="#1d1a30"/></linearGradient>
 <linearGradient id="col" x1="0" x2="1"><stop offset="0" stop-color="#cdbb92"/><stop offset=".5" stop-color="#f3e8cf"/><stop offset="1" stop-color="#b9a679"/></linearGradient>
 <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#d39b2a" stop-opacity="0"/></radialGradient></defs>
 <rect width="480" height="360" fill="url(#sky)"/>${stars(46, 150)}
@@ -68,7 +68,7 @@ const full = {
   crispr() {
     const h = helix();
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Double hélice d'ADN coupée par des ciseaux">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b2cbf"/><stop offset="1" stop-color="#ff4d5a"/></linearGradient></defs>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a1018"/><stop offset="1" stop-color="#12131F"/></linearGradient></defs>
 <rect width="480" height="360" fill="url(#bg)"/><g fill="none" stroke="#d4462c" opacity=".18" stroke-width="2"><circle cx="80" cy="70" r="46"/><circle cx="420" cy="300" r="70"/><circle cx="430" cy="60" r="24"/></g>
 <g class="drift"><g stroke-width="4" stroke-linecap="round" opacity=".85">${h.rungs}</g>
 <path d="${h.a}" fill="none" stroke="#efe6d2" stroke-width="7" stroke-linecap="round"/>
@@ -93,8 +93,8 @@ const full = {
     const cs = ['#1f4fd8', '#3b8bdb', '#6cc3e8', '#f2c14e', '#e07b39'];
     const beads = c.pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i % 5 ? 5 : 8}" fill="${cs[Math.min(4, Math.floor(Math.abs(Math.sin(i * 0.7)) * 5))]}"/>`).join('');
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Chaîne de protéine repliée, colorée selon la confiance de la prédiction">
-<rect width="480" height="360" fill="#14206e"/>
-<g stroke="#1c2547">${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 48} 0v360M0 ${i * 36}h480"/>`).join('')}</g>
+<rect width="480" height="360" fill="#0d1226"/>
+<g stroke="#26315C">${Array.from({ length: 11 }, (_, i) => `<path d="M${i * 48} 0v360M0 ${i * 36}h480"/>`).join('')}</g>
 <g class="drift"><path d="${c.d}" fill="none" stroke="#efe6d2" stroke-width="10" stroke-linejoin="round" opacity=".25"/>
 <path d="${c.d}" fill="none" stroke="#6cc3e8" stroke-width="3" stroke-linejoin="round"/>${beads}</g>
 <g font-family="monospace" font-size="11" fill="#a9a08c"><rect x="24" y="326" width="12" height="12" fill="#1f4fd8"/><text x="42" y="336">très sûr</text><rect x="114" y="326" width="12" height="12" fill="#e07b39"/><text x="132" y="336">incertain</text></g></svg>`;
@@ -112,7 +112,7 @@ const full = {
 <path d="M232 92q6-6 12 0q6-6 12 0M262 76q5-5 10 0q5-5 10 0" fill="none" stroke="#10131f" stroke-width="2"/>
 ${turb(290, 120, 1, 1)}${turb(380, 150, .75, 2)}${turb(440, 176, .5, 1)}${panels}
 <path d="M0 316q30-8 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0V360H0z" fill="#16374a"/><g stroke="#ffd166" stroke-width="2" opacity=".5"><path d="M250 330h60M270 342h40M330 336h50M60 326h40M140 340h30"/></g>
-<text x="24" y="352" font-family="monospace" font-size="12" fill="#efe6d2">+510 GW · 2023</text></svg>`;
+<g fill="#efe6d2" opacity=".9"><path d="M330 300l6-14 6 14zM350 304l5-11 5 11z"/></g><path d="M300 318h150" stroke="#16374a" stroke-width="3"/><text x="24" y="352" font-family="monospace" font-size="12" fill="#efe6d2">+510 GW · 2023 · AIE</text></svg>`;
   },
   ville() {
     seed = 3;
@@ -123,7 +123,7 @@ ${turb(290, 120, 1, 1)}${turb(380, 150, .75, 2)}${turb(440, 176, .5, 1)}${panels
       for (let k = y + 14; k < 290; k += 22) win += `<rect x="${x + 8}" y="${k}" width="9" height="11"/><rect x="${x + w - 17}" y="${k}" width="9" height="11"${rnd() > .5 ? ' class="tw"' : ''}/>`;
     }
     return `<svg viewBox="0 0 480 360" role="img" aria-label="Ville de 2046 avec jardins sur les toits et tram">
-<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a0ca3"/><stop offset="1" stop-color="#f15bb5"/></linearGradient></defs>
+<defs><linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12131F"/><stop offset="1" stop-color="#2c3d36"/></linearGradient></defs>
 <rect width="480" height="360" fill="url(#v)"/>${b}<g fill="#ffd98a">${win}</g>
 <rect y="300" width="480" height="60" fill="#1b1430"/><path d="M0 318h480" stroke="#a9a08c" stroke-width="2"/>
 <g class="tram"><rect x="-150" y="296" width="140" height="22" rx="8" fill="#efe6d2"/><path d="M-140 302h120" stroke="#2f9e83" stroke-width="7"/></g></svg>`;

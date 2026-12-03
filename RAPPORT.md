@@ -1,7 +1,7 @@
 # Rapport · Défi EROOM (Numérique Essentiel) · équipe ACHENAN
 
 **Site :** https://kelthoum-cyber.github.io/achenan-musee/
-**Idée :** une visite du Musée des réussites 2006-2046, colorée et animée, qui s'allège à chaque salle. Le gala devient croquis, le croquis devient pop, le pop devient l'essentiel. Les faits restent, et même la page la plus légère garde de la couleur et du mouvement, en CSS pur.
+**Idée :** une visite du Musée des réussites 2006-2046, dans le style du musée de l'équipe (ciel de nuit, papier, ocre, une couleur par salle, années en italique), qui s'allège à chaque salle. Le tableau de la galerie devient esquisse d'atelier, puis objet en vitrine, puis simple cartel. Les faits restent.
 
 ## Les éléments attendus, un par un
 
@@ -9,21 +9,21 @@
 |---|---|
 | Information visible tout au long du parcours : poids total de la session et poids de la page courante | La **balance EROOM**, fixée en bas de chaque page : poids de la page, verdict ✓/✗ et règle appliquée, total de la session et nombre de pages, budget de la page suivante, mini-histogramme de toute la visite. |
 | Chaque page pèse ≤ 2/3 de la précédente, ou ≤ le seuil | 4 niveaux de poids. Chaque lien d'une page de niveau N mène au niveau N+1. Le build vérifie la règle pour **toutes** les paires possibles (pire cas : la plus lourde du niveau N+1 contre la plus légère du niveau N), avec une marge : ratio ≤ 0,655 au lieu de 0,667. |
-| Choisir un seuil minimum que les pages s'engagent à atteindre | **Seuil : 2 ko** (compressé). Toutes les pages du niveau « Essentiel » pèsent entre 1,92 et 1,96 ko. |
-| La première page ne doit pas être gonflée artificiellement | Le hall (5,7 ko) n'a ni rembourrage ni données cachées : uniquement son texte, son illustration SVG dessinée en code et sa feuille de style. Les niveaux suivants retirent du décor, jamais n'ajoutent. |
+| Choisir un seuil minimum que les pages s'engagent à atteindre | **Seuil : 1,9 ko** (compressé). Toutes les pages du dernier niveau (« Cartel ») pèsent entre 1,80 et 1,84 ko. |
+| La première page ne doit pas être gonflée artificiellement | Le hall (5,5 ko) n'a ni rembourrage ni données cachées : uniquement son texte, son illustration SVG dessinée en code et sa feuille de style. Les niveaux suivants retirent du décor, jamais n'ajoutent. |
 
 ## Poids mesurés (octets compressés gzip, identiques dans le navigateur)
 
 | Niveau | Contenu | Poids des 6 salles |
 |---|---|---|
-| 0 · Gala | texte complet, illustration SVG animée dans une arche, taches de couleur flottantes, bandeau défilant, cartes colorées | 5,23 à 5,66 ko |
-| 1 · Croquis | texte, dessin au trait qui se trace tout seul, fond pastel | 3,28 à 3,41 ko |
-| 2 · Pop | aplat de couleur vive, emblème CSS qui danse | 2,08 à 2,13 ko |
-| 3 · Essentiel | la phrase clé, sur des rayures animées | 1,92 à 1,96 ko |
+| 0 · Galerie | texte complet, illustration SVG animée, frise 2006-2046, repères, sources, ciel étoilé, plan | 5,11 à 5,47 ko |
+| 1 · Atelier | texte, dessin au trait qui se trace tout seul, repères | 3,19 à 3,32 ko |
+| 2 · Vitrine | chapeau, une forme en CSS pur sous vitrine | 2,03 à 2,08 ko |
+| 3 · Cartel | la phrase clé, sur l'étiquette de l'œuvre | 1,80 à 1,84 ko |
 
-Ratios dans le pire cas : N0→N1 **0,652**, N1→N2 **0,649**, puis seuil. Aussi vérifié en gzip -1, gzip -9 et brotli.
+Ratios dans le pire cas : N0→N1 **0,650**, N1→N2 **0,650**, puis seuil. Aussi vérifié en gzip -1, gzip -9 et brotli.
 
-Parcours réel mesuré dans Chromium : 5,66 → 3,41 → 2,11 → 1,95 ko… Après 4 pages, la session pèse 13,1 ko, contre 22,6 ko si chaque page pesait autant que la première. Aucune requête en dehors du document HTML : zéro image, zéro police, zéro script externe, favicon vide pour éviter le 404.
+Parcours réel mesuré dans Chromium : 5,47 → 3,32 → 2,05 → 1,82 ko… Après 4 pages, la session pèse 12,7 ko, contre 21,9 ko si chaque page pesait autant que la première.
 
 ## Comment on mesure
 

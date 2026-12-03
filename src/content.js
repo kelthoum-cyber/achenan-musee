@@ -2,11 +2,11 @@
 // Chaque salle garde à tous les niveaux son titre, son année et son fait clé.
 module.exports = [
   {
-    id: 'accueil', year: '2006', title: 'Le hall du musée', kicker: 'Entrée · 2006 → 2046', accent: '#d39b2a',
+    id: 'accueil', year: '2006', title: 'Le hall du musée', kicker: 'Entrée du musée',
     lead: "Vous revenez de 2046. Ce musée raconte quarante ans de réussites de l'humanité, et il obéit à une loi étrange : la loi d'EROOM.",
     body: [
       "La loi de Moore disait que la puissance des puces doublait tous les deux ans. EROOM, c'est Moore à l'envers : au lieu d'attendre du matériel plus puissant, on optimise le logiciel, et la puissance disponible double quand même.",
-      "Ici, chaque salle que vous visitez pèse au moins un tiers de moins que la précédente. Le décor s'efface peu à peu : la peinture devient esquisse, l'esquisse devient trait, le trait devient texte. Les faits, eux, restent.",
+      "Ici, chaque salle que vous visitez pèse au moins un tiers de moins que la précédente. Le décor s'efface peu à peu : le tableau de la galerie devient une esquisse d'atelier, puis un objet en vitrine, puis un simple cartel. Les faits, eux, restent.",
       "En bas de l'écran, la balance du musée pèse chaque page en direct : le poids de la page, le total de votre visite, et le budget de la salle suivante."
     ],
     reperes: [['1965', "Gordon Moore prédit le doublement régulier des transistors"], ['2006', "le musée ouvre sa première salle"], ['2046', "vous revenez nous raconter la suite"]],
@@ -15,7 +15,7 @@ module.exports = [
     essential: "Musée des réussites 2006-2046. Chaque salle pèse au moins 1/3 de moins que la précédente, jusqu'au seuil."
   },
   {
-    id: 'crispr', year: '2012', title: 'Les ciseaux génétiques', kicker: 'Salle 1 · Biologie', accent: '#d4462c',
+    id: 'crispr', year: '2012', title: 'Les ciseaux génétiques', kicker: 'Salle 1 · Biologie',
     lead: "En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient CRISPR-Cas9 : un outil qui coupe l'ADN à l'endroit exact qu'on lui indique.",
     body: [
       "CRISPR vient d'un système de défense des bactéries contre les virus. Les deux chercheuses l'ont transformé en ciseaux programmables : un petit ARN guide la protéine Cas9 jusqu'à la bonne séquence.",
@@ -28,7 +28,7 @@ module.exports = [
     essential: "2012 : Charpentier et Doudna publient CRISPR-Cas9, des ciseaux qui coupent l'ADN avec précision. Nobel 2020."
   },
   {
-    id: 'trou-noir', year: '2019', title: "La première image d'un trou noir", kicker: 'Salle 2 · Astronomie', accent: '#e07b39',
+    id: 'trou-noir', year: '2019', title: "La première image d'un trou noir", kicker: 'Salle 2 · Astronomie',
     lead: "Le 10 avril 2019, l'Event Horizon Telescope dévoile la silhouette du trou noir géant de la galaxie M87, à 55 millions d'années-lumière.",
     body: [
       "Aucun télescope n'était assez grand. Alors huit radiotélescopes répartis sur la planète ont observé ensemble, comme une seule antenne de la taille de la Terre.",
@@ -41,7 +41,7 @@ module.exports = [
     essential: "2019 : première image d'un trou noir (M87*), obtenue par 8 radiotélescopes reliés en un télescope de la taille de la Terre."
   },
   {
-    id: 'alphafold', year: '2020', title: 'Le pliage des protéines', kicker: 'Salle 3 · Intelligence artificielle', accent: '#3b5bdb',
+    id: 'alphafold', year: '2020', title: 'Le pliage des protéines', kicker: 'Salle 3 · Intelligence artificielle',
     lead: "En novembre 2020, AlphaFold 2 prédit la forme 3D des protéines presque aussi bien que les expériences de laboratoire. Un problème vieux de 50 ans.",
     body: [
       "Une protéine est une chaîne d'acides aminés qui se replie sur elle-même. Sa forme décide de son rôle : digérer, défendre, transporter.",
@@ -54,7 +54,7 @@ module.exports = [
     essential: "2020 : AlphaFold 2 prédit la forme des protéines. 200 millions de structures ouvertes en 2022. Nobel 2024."
   },
   {
-    id: 'soleil', year: '2023', title: "L'année record du renouvelable", kicker: 'Salle 4 · Énergie', accent: '#2f9e83',
+    id: 'soleil', year: '2023', title: "L'année record du renouvelable", kicker: 'Salle 4 · Énergie',
     lead: "En 2023, le monde ajoute près de 510 gigawatts de capacités renouvelables, un record. Les trois quarts viennent du solaire.",
     body: [
       "Le prix des panneaux solaires a été divisé par dix en une décennie. L'énergie la moins chère à produire devient souvent la plus propre.",
@@ -67,7 +67,7 @@ module.exports = [
     essential: "2023 : record de 510 GW de renouvelables ajoutés dans le monde, dont trois quarts de solaire."
   },
   {
-    id: 'ville', year: '2046', title: 'La ville sobre', kicker: "Salle 5 · Anticipation", accent: '#8a4f9e',
+    id: 'ville', year: '2046', title: 'La ville sobre', kicker: "Salle 5 · Anticipation",
     lead: "Salle d'anticipation. En 2046, la ville a appris la sobriété : on rénove plutôt que de démolir, et chaque octet compte.",
     body: [
       "Les toits portent des jardins et des panneaux. Le tram a remplacé la plupart des voitures. La chaleur des serveurs chauffe les logements voisins.",
