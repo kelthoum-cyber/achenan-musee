@@ -280,12 +280,12 @@
     const now = new Date();
     const at = h => { const d = new Date(+now + h * 3600000); return `${pad(d.getHours())}h${pad(d.getMinutes())}`; };
     svg.innerHTML = `
-      <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a9c" stop-opacity=".45"/><stop offset="1" stop-color="#3f9a9c" stop-opacity="0"/></linearGradient></defs>
+      <defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe3ec" stop-opacity=".45"/><stop offset="1" stop-color="#6fe3ec" stop-opacity="0"/></linearGradient></defs>
       <path d="${line} L320 80 L0 80Z" fill="url(#tg)"/>
-      <path d="${line}" fill="none" stroke="#1f6f78" stroke-width="2.5" stroke-linejoin="round"/>
-      <circle cx="${pts[0][0] + 3}" cy="${pts[0][1]}" r="5" fill="#e2583e" stroke="#fff" stroke-width="2"/>
-      <text x="${Math.min(290, Math.max(20, pts[hi][0]))}" y="${pts[hi][1] - 4}" font-size="10" text-anchor="middle" fill="#0f2a3a">PM ${at(hi)}</text>
-      <text x="${Math.min(290, Math.max(20, pts[lo][0]))}" y="${Math.min(78, pts[lo][1] + 12)}" font-size="10" text-anchor="middle" fill="#0f2a3a">BM ${at(lo)}</text>`;
+      <path d="${line}" fill="none" stroke="#6fe3ec" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="${pts[0][0] + 3}" cy="${pts[0][1]}" r="5" fill="#ffd27a" stroke="#021a2e" stroke-width="2"/>
+      <text x="${Math.min(290, Math.max(20, pts[hi][0]))}" y="${pts[hi][1] - 4}" font-size="10" text-anchor="middle" fill="#f2fbff">PM ${at(hi)}</text>
+      <text x="${Math.min(290, Math.max(20, pts[lo][0]))}" y="${Math.min(78, pts[lo][1] + 12)}" font-size="10" text-anchor="middle" fill="#f2fbff">BM ${at(lo)}</text>`;
     const rising = vals[1] > vals[0];
     $('#tideNow').textContent = rising ? '↗ marée montante' : '↘ marée descendante';
   }
@@ -359,6 +359,7 @@
     $('#sessionIdle').classList.toggle('hidden', live);
     $('#sessionLive').classList.toggle('hidden', !live);
     $('.tab[data-screen="session"]').classList.toggle('live', live);
+    if (live && window.Ocean && $('#screen-session').classList.contains('active')) window.Ocean.setView('session');
     if (live) {
       const sp = spotById(state.active.spot);
       $('#liveSpot').textContent = `${state.active.activity} · ${sp.name}`;
@@ -476,6 +477,7 @@
     closeDebrief();
     const newB = earnedBadges().filter(b => !before.includes(b.id));
     confetti();
+    if (window.Ocean) window.Ocean.splash();
     toast(newB.length ? `Nouveau badge : ${newB[0].icon} ${newB[0].name} !` : `Session enregistrée : ${fmtH(s.durationMin)}. Merci pour l'océan 🌊`);
     renderAll();
     go('log');
@@ -526,7 +528,7 @@
       const min = S.filter(s => { const x = new Date(s.start); return x.getMonth() === d.getMonth() && x.getFullYear() === d.getFullYear(); }).reduce((a, s) => a + s.durationMin, 0);
       data.push([MONTHS[d.getMonth()], min / 60, d.getMonth()]);
     }
-    barChart($('#myChart'), data, { h: 140, unit: 'h', color: '#1f6f78' });
+    barChart($('#myChart'), data, { h: 140, unit: 'h', color: '#6fe3ec' });
 
     $('#badges').innerHTML = BADGES.map(b => `<div class="badge ${b.test(state.sessions) ? 'got' : ''}"><div class="ico">${b.icon}</div>${b.name}</div>`).join('');
 
@@ -550,20 +552,20 @@
     let g = '';
     if (o.band) {
       const idx = data.map((d, i) => o.band.includes(d[2]) ? i : -1).filter(i => i >= 0);
-      idx.forEach(i => { g += `<rect x="${padL + i * bw}" y="${padT - 6}" width="${bw}" height="${H - padB - padT + 6}" fill="#f2b134" opacity=".16"/>`; });
-      if (idx.length) g += `<text x="${padL + idx[0] * bw + 3}" y="${padT + 2}" font-size="8.5" fill="#8a6412">surveillance officielle</text>`;
+      idx.forEach(i => { g += `<rect x="${padL + i * bw}" y="${padT - 6}" width="${bw}" height="${H - padB - padT + 6}" fill="#ffd27a" opacity=".14"/>`; });
+      if (idx.length) g += `<text x="${padL + idx[0] * bw + 3}" y="${padT + 2}" font-size="8.5" fill="#ffd27a">surveillance officielle</text>`;
     }
     [0, .5, 1].forEach(f => {
       const y = H - padB - f * (H - padB - padT);
-      g += `<line x1="${padL}" x2="${W}" y1="${y}" y2="${y}" stroke="#ddd2bb" stroke-dasharray="${f ? '3 3' : ''}"/>`;
-      g += `<text x="${padL - 4}" y="${y + 3}" font-size="9" text-anchor="end" fill="#5d6b72">${nice * f % 1 ? (nice * f).toFixed(1) : nice * f}</text>`;
+      g += `<line x1="${padL}" x2="${W}" y1="${y}" y2="${y}" stroke="rgba(214,238,250,.18)" stroke-dasharray="${f ? '3 3' : ''}"/>`;
+      g += `<text x="${padL - 4}" y="${y + 3}" font-size="9" text-anchor="end" fill="rgba(214,238,250,.7)">${nice * f % 1 ? (nice * f).toFixed(1) : nice * f}</text>`;
     });
     data.forEach((d, i) => {
       const h = (d[1] / nice) * (H - padB - padT);
       const x = padL + i * bw + bw * .18, w = bw * .64, y = H - padB - h;
       const col = typeof o.color === 'function' ? o.color(d) : o.color;
       g += `<rect x="${x}" y="${y}" width="${w}" height="${Math.max(0, h)}" rx="3" fill="${col}"><title>${d[0]} : ${d[1].toFixed(1)} ${o.unit}</title></rect>`;
-      g += `<text x="${x + w / 2}" y="${H - 8}" font-size="8.5" text-anchor="middle" fill="#5d6b72">${d[0].replace('.', '')}</text>`;
+      g += `<text x="${x + w / 2}" y="${H - 8}" font-size="8.5" text-anchor="middle" fill="rgba(214,238,250,.7)">${d[0].replace('.', '')}</text>`;
     });
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
     svg.innerHTML = g;
@@ -610,7 +612,7 @@
       data.push([MONTHS[d.getMonth()], min / 60, d.getMonth()]);
     }
     const SUMMER = [5, 6, 7, 8];
-    barChart($('#monthChart'), data, { h: 170, unit: 'h', band: SUMMER, color: d => SUMMER.includes(d[2]) ? '#3f9a9c' : '#0f2a3a' });
+    barChart($('#monthChart'), data, { h: 170, unit: 'h', band: SUMMER, color: d => SUMMER.includes(d[2]) ? 'rgba(242,251,255,.45)' : '#6fe3ec' });
     const outH = D.filter(s => !SUMMER.includes(new Date(s.start).getMonth())).reduce((a, s) => a + s.durationMin, 0) / 60;
     $('#winterInsight').innerHTML = hours
       ? `<b>${Math.round(outH / hours * 100)} %</b> des heures passées dans l'eau tombent <b>hors de la saison de surveillance officielle</b>. Pendant ce temps, personne ne contrôle la qualité de l'eau.`
@@ -618,7 +620,7 @@
 
     const cnt = (arr, key, list) => list.filter(([k]) => k !== 'rien').map(([k, l]) => [l, arr.filter(s => s[key] && s[key].includes(k)).length]).sort((a, b) => b[1] - a[1]);
     hbars($('#symChart'), cnt(withHealth, 'health', SYMPTOMS), withHealth.length, 'var(--coral)');
-    hbars($('#polChart'), cnt(D, 'pollution', POLLUTIONS), D.length, 'var(--ink)');
+    hbars($('#polChart'), cnt(D, 'pollution', POLLUTIONS), D.length, 'var(--lagoon)');
     hbars($('#prodChart'), cnt(D, 'products', PRODUCTS), D.length, 'var(--sun)');
 
     $('#crowdBox').innerHTML = CROWD.map(([k, l]) => {
@@ -646,8 +648,8 @@
       const badPct = S.filter(s => s.pollution.some(p => p !== 'rien')).length / S.length;
       const H = S.filter(s => s.health);
       const sickPct = H.length ? H.filter(s => s.health.some(x => x !== 'rien')).length / H.length : 0;
-      const col = badPct > .45 ? '#e2583e' : badPct > .3 ? '#f2b134' : '#4c7a4a';
-      L.circleMarker([sp.lat, sp.lon], { radius: 6 + Math.sqrt(h) * 1.1, color: '#0f2a3a', weight: 1.5, fillColor: col, fillOpacity: .8 })
+      const col = badPct > .45 ? '#ff6a4d' : badPct > .3 ? '#ffd27a' : '#7be0a8';
+      L.circleMarker([sp.lat, sp.lon], { radius: 6 + Math.sqrt(h) * 1.1, color: '#f2fbff', weight: 1.5, fillColor: col, fillOpacity: .8 })
         .bindPopup(`<b>${esc(sp.name)}</b> · ${esc(sp.city)}<br>${S.length} sessions, ${Math.round(h)} h dans l'eau<br>Pollution signalée : <b>${Math.round(badPct * 100)} %</b><br>Symptômes : <b>${Math.round(sickPct * 100)} %</b>`)
         .addTo(mapLayer);
     });
@@ -711,7 +713,7 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const c = $('#confetti'), x = c.getContext('2d');
     c.width = innerWidth; c.height = innerHeight;
-    const cols = ['#e2583e', '#f2b134', '#3f9a9c', '#0f2a3a', '#f6f1e7'];
+    const cols = ['#ff6a4d', '#ffd27a', '#6fe3ec', '#f2fbff', '#7be0a8'];
     const P = Array.from({ length: 90 }, () => ({ x: innerWidth / 2, y: innerHeight * .7, vx: (Math.random() - .5) * 12, vy: -Math.random() * 14 - 4, r: 3 + Math.random() * 5, c: cols[Math.floor(Math.random() * 5)], a: 1 }));
     let f = 0;
     (function frame() {
@@ -725,6 +727,7 @@
   function go(name) {
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === 'screen-' + name));
     $$('.tab').forEach(t => t.classList.toggle('active', t.dataset.screen === name));
+    if (window.Ocean) window.Ocean.setView(name);
     if (name === 'data') renderData();
     if (name === 'session') renderSession();
     window.scrollTo({ top: 0 });

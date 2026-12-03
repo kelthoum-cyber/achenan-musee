@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Écume · carnet de surf</title>
 <meta name="description" content="Écume accompagne les surfeur·euse·s avant, pendant et après leur session, et remonte des données utiles à Surfrider Foundation sur la qualité des eaux.">
-<meta name="theme-color" content="#0f2a3a">
+<meta name="theme-color" content="#0a3d73">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2a3a'/%3E%3Cpath d='M8 40c8 0 10-14 22-14 9 0 12 8 8 12-3 3-8 1-8-3 0 0 6 13 26 9v12H8z' fill='%23f4efe6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="ocean" aria-hidden="true"></canvas>
 <div class="app">
 
   <header class="top">
@@ -282,6 +283,8 @@
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="ocean.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
