@@ -222,3 +222,11 @@ html.big-text { font-size: 120%; }
 .topbar-break:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
 @media (max-width: 760px) { .cs-hud { flex-wrap: wrap; justify-content: center; white-space: normal; width: calc(100% - 32px); } }
 @media (prefers-reduced-motion: reduce) { .cs-broken { transition: opacity .3s; transform: none; } .cs-shard { animation-duration: .4s; } }
+
+/* links to the other wings (security + AI défis, old sujets) */
+.wings { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .5rem 1.5rem; width: 100%; text-align: left; }
+.wings .label { grid-column: 1 / -1; text-align: center; margin-bottom: .5rem; }
+.wings a { display: grid; padding: .6rem 0; border-top: 1px solid var(--line); color: var(--paper); text-decoration: none; }
+.wings a b { font-family: var(--f-display); font-weight: 500; font-size: 1.15rem; }
+.wings a span { font-size: .85rem; color: var(--muted); }
+.wings a:hover b, .wings a:focus-visible b { color: var(--ochre); }
