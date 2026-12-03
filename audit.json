@@ -1,0 +1,222 @@
+{
+ "seuil": 1700,
+ "regle": "chaque page <= 2/3 de la précédente, ou <= seuil",
+ "pages": [
+  {
+   "page": "index.html",
+   "salle": "accueil",
+   "niveau": 0,
+   "brut": 12721,
+   "gzip": 5010,
+   "gzip9": 5007,
+   "brotli": 4298
+  },
+  {
+   "page": "accueil-1.html",
+   "salle": "accueil",
+   "niveau": 1,
+   "brut": 5558,
+   "gzip": 2901,
+   "gzip9": 2901,
+   "brotli": 2490
+  },
+  {
+   "page": "accueil-2.html",
+   "salle": "accueil",
+   "niveau": 2,
+   "brut": 3322,
+   "gzip": 1865,
+   "gzip9": 1865,
+   "brotli": 1537
+  },
+  {
+   "page": "accueil-3.html",
+   "salle": "accueil",
+   "niveau": 3,
+   "brut": 3039,
+   "gzip": 1650,
+   "gzip9": 1650,
+   "brotli": 1353
+  },
+  {
+   "page": "crispr-0.html",
+   "salle": "crispr",
+   "niveau": 0,
+   "brut": 11391,
+   "gzip": 4736,
+   "gzip9": 4734,
+   "brotli": 4027
+  },
+  {
+   "page": "crispr-1.html",
+   "salle": "crispr",
+   "niveau": 1,
+   "brut": 5835,
+   "gzip": 2981,
+   "gzip9": 2981,
+   "brotli": 2500
+  },
+  {
+   "page": "crispr-2.html",
+   "salle": "crispr",
+   "niveau": 2,
+   "brut": 3335,
+   "gzip": 1864,
+   "gzip9": 1864,
+   "brotli": 1545
+  },
+  {
+   "page": "crispr-3.html",
+   "salle": "crispr",
+   "niveau": 3,
+   "brut": 3053,
+   "gzip": 1666,
+   "gzip9": 1666,
+   "brotli": 1369
+  },
+  {
+   "page": "trou-noir-0.html",
+   "salle": "trou-noir",
+   "niveau": 0,
+   "brut": 11906,
+   "gzip": 4801,
+   "gzip9": 4799,
+   "brotli": 4142
+  },
+  {
+   "page": "trou-noir-1.html",
+   "salle": "trou-noir",
+   "niveau": 1,
+   "brut": 5655,
+   "gzip": 2862,
+   "gzip9": 2862,
+   "brotli": 2442
+  },
+  {
+   "page": "trou-noir-2.html",
+   "salle": "trou-noir",
+   "niveau": 2,
+   "brut": 3333,
+   "gzip": 1841,
+   "gzip9": 1841,
+   "brotli": 1521
+  },
+  {
+   "page": "trou-noir-3.html",
+   "salle": "trou-noir",
+   "niveau": 3,
+   "brut": 3110,
+   "gzip": 1654,
+   "gzip9": 1654,
+   "brotli": 1343
+  },
+  {
+   "page": "alphafold-0.html",
+   "salle": "alphafold",
+   "niveau": 0,
+   "brut": 11774,
+   "gzip": 4726,
+   "gzip9": 4723,
+   "brotli": 4035
+  },
+  {
+   "page": "alphafold-1.html",
+   "salle": "alphafold",
+   "niveau": 1,
+   "brut": 5423,
+   "gzip": 2882,
+   "gzip9": 2882,
+   "brotli": 2410
+  },
+  {
+   "page": "alphafold-2.html",
+   "salle": "alphafold",
+   "niveau": 2,
+   "brut": 3298,
+   "gzip": 1823,
+   "gzip9": 1823,
+   "brotli": 1493
+  },
+  {
+   "page": "alphafold-3.html",
+   "salle": "alphafold",
+   "niveau": 3,
+   "brut": 3051,
+   "gzip": 1653,
+   "gzip9": 1653,
+   "brotli": 1338
+  },
+  {
+   "page": "soleil-0.html",
+   "salle": "soleil",
+   "niveau": 0,
+   "brut": 11178,
+   "gzip": 4584,
+   "gzip9": 4581,
+   "brotli": 3971
+  },
+  {
+   "page": "soleil-1.html",
+   "salle": "soleil",
+   "niveau": 1,
+   "brut": 5419,
+   "gzip": 2854,
+   "gzip9": 2854,
+   "brotli": 2443
+  },
+  {
+   "page": "soleil-2.html",
+   "salle": "soleil",
+   "niveau": 2,
+   "brut": 3326,
+   "gzip": 1826,
+   "gzip9": 1826,
+   "brotli": 1513
+  },
+  {
+   "page": "soleil-3.html",
+   "salle": "soleil",
+   "niveau": 3,
+   "brut": 3033,
+   "gzip": 1648,
+   "gzip9": 1648,
+   "brotli": 1349
+  },
+  {
+   "page": "ville-0.html",
+   "salle": "ville",
+   "niveau": 0,
+   "brut": 14369,
+   "gzip": 4812,
+   "gzip9": 4787,
+   "brotli": 4004
+  },
+  {
+   "page": "ville-1.html",
+   "salle": "ville",
+   "niveau": 1,
+   "brut": 5472,
+   "gzip": 2858,
+   "gzip9": 2858,
+   "brotli": 2410
+  },
+  {
+   "page": "ville-2.html",
+   "salle": "ville",
+   "niveau": 2,
+   "brut": 3330,
+   "gzip": 1810,
+   "gzip9": 1810,
+   "brotli": 1496
+  },
+  {
+   "page": "ville-3.html",
+   "salle": "ville",
+   "niveau": 3,
+   "brut": 2972,
+   "gzip": 1625,
+   "gzip9": 1625,
+   "brotli": 1341
+  }
+ ]
+}
