@@ -10,6 +10,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   /* ---------- état ---------- */
+  let lastFocus = [];
   let state = load() || { injected: [], decisions: {}, journal: [] };
   function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
@@ -102,7 +103,7 @@
     $('#calc-fixed').innerHTML = `${SRC.capacite} − ${valid} réservations valides = <b>${estimated()}</b>`;
     $('#src-count').textContent = list.length;
     const tag = { removed: '<span class="tag gone">retirée</span>', suspect: '<span class="tag sus">suspecte</span>' };
-    $('#src-body').innerHTML = list.map(r => `<tr data-id="${r.id}" class="${st[r.id] || ''}">
+    $('#src-body').innerHTML = list.map(r => `<tr data-id="${r.id}" class="${st[r.id] || ''}${lastFocus.includes(r.id) ? ' flash' : ''}">
       <td>${r.id}</td><td>${esc(r.nom) || '<i>vide</i>'}</td><td><code>${esc(r.email) || '<i>vide</i>'}</code></td>
       <td>${esc(r.statut)}</td><td>${r.heure.slice(5)}</td><td>${tag[st[r.id]] || ''}</td></tr>`).join('');
   }
@@ -148,8 +149,12 @@
 
   function fmt(iso) { const d = new Date(iso); return d.toLocaleDateString('fr-FR') + ' ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
 
+  // Seuls le résultat et l'onglet ouvert sont dessinés : les autres onglets le sont à leur ouverture.
+  const paneOpen = id => !document.getElementById(id).hidden;
   function renderAll() {
-    renderResult(); renderSource(); renderCases(); renderJournal();
+    renderResult(); renderCases();
+    if (paneOpen('p-source')) renderSource();
+    if (paneOpen('p-journal')) renderJournal();
     if (window.DDScene) DDScene.update(rows(), statusMap());
   }
 
@@ -161,6 +166,8 @@
     if (tab) {
       document.querySelectorAll('[data-tab]').forEach(t => t.setAttribute('aria-selected', t === tab));
       document.querySelectorAll('.pane').forEach(p => p.hidden = p.id !== tab.dataset.tab);
+      if (tab.dataset.tab === 'p-source') renderSource();
+      if (tab.dataset.tab === 'p-journal') renderJournal();
       $('#panel').classList.add('open');
       return;
     }
@@ -173,7 +180,8 @@
     if (e.target.closest('.replay')) {
       card.querySelector('.compare').hidden = false;
       window.DDScene && DDScene.focus(c.ids.concat(c.ref ? [c.ref] : []));
-      document.querySelectorAll('#src-body tr').forEach(tr => tr.classList.toggle('flash', c.ids.includes(tr.dataset.id) || tr.dataset.id === c.ref));
+      lastFocus = c.ids.concat(c.ref ? [c.ref] : []);
+      document.querySelectorAll('#src-body tr').forEach(tr => tr.classList.toggle('flash', lastFocus.includes(tr.dataset.id)));
       const nb = card.querySelector('.n-after'); nb.classList.remove('pop'); void nb.offsetWidth; nb.classList.add('pop');
       const acc = state.decisions[c.key] && state.decisions[c.key].choix === 'acceptée';
       const av = acc ? shown() - c.ids.length : shown();

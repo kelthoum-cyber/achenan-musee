@@ -1,4 +1,4 @@
-/* Salle 3D : chaque siège = une place de l'atelier.
+/* Auditorium 3D du musée : chaque siège = une place de la visite guidée.
    Une ligne de réservation = un pion assis. Les places libres brillent en vert.
    Les pions suspects passent en vermillon ; une correction acceptée fait s'envoler le pion.
    Performance : sièges et halos en InstancedMesh (3 appels de dessin pour 40 sièges),
@@ -10,9 +10,11 @@
   let renderer, scene, camera, raycaster, mouse, wrap, hoverCb = null, hovered = null, needPick = false;
   let seatPos = [], seatFree = [], glowLvl = [], glowMesh, pawns = {}, pawnMeshes = [];
   let t0 = performance.now(), focusIds = [], ok = false, gBody, gHead;
-  // Qualité adaptative : niveau 0 = complet ; 1 = résolution réduite, 30 i/s ;
-  // 2 = appareil très lent : caméra fixe, rendu seulement quand quelque chose bouge.
-  let level = 0, pr = Math.min(devicePixelRatio, 1.5), minStep = 0, last = 0, frames = 0, sum = 0, visible = true, animUntil = 0;
+  // Qualité adaptative, décidée sur la MÉDIANE de 20 images, après 1 s de chauffe
+  // (la compilation des shaders au démarrage ne doit pas faire baisser la qualité à tort) :
+  // niveau 0 = complet ; 1 = résolution réduite (si < 25 i/s) ; 2 = appareil très lent (< 20 i/s) : caméra fixe,
+  // rendu seulement quand quelque chose bouge.
+  let level = 0, pr = Math.min(devicePixelRatio, 1.5), last = 0, samples = [], warmUntil = 0, visible = true, animUntil = 0, artifact;
   const wake = ms => { animUntil = Math.max(animUntil, performance.now() + ms); };
 
   function init(canvas, capacity, onHover) {
@@ -33,16 +35,37 @@
     key.position.set(4, 16, 9); scene.add(key);
     const rim = new THREE.PointLight(0x6fa3ff, 0.35, 40); rim.position.set(-10, 6, -8); scene.add(rim);
 
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(22, 48), new THREE.MeshStandardMaterial({ color: C.floor, roughness: 0.95 }));
+    const floor = new THREE.Mesh(new THREE.CircleGeometry(22, 48), new THREE.MeshLambertMaterial({ color: C.floor }));
     floor.rotation.x = -Math.PI / 2; scene.add(floor);
-    const stage = new THREE.Mesh(new THREE.BoxGeometry(10, 0.4, 2.6), new THREE.MeshStandardMaterial({ color: 0x2a2620, roughness: 0.8 }));
+    const stage = new THREE.Mesh(new THREE.BoxGeometry(10, 0.4, 2.6), new THREE.MeshLambertMaterial({ color: 0x2a2620 }));
     stage.position.set(0, 0.2, -7); scene.add(stage);
-    const board = new THREE.Mesh(new THREE.PlaneGeometry(7, 2.6), new THREE.MeshStandardMaterial({ color: 0x23352c, roughness: 1 }));
+    // écran de l'auditorium : la frise du musée, dessinée une seule fois dans un canvas
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 380;
+    const g2 = cv.getContext('2d');
+    g2.fillStyle = '#16211c'; g2.fillRect(0, 0, 1024, 380);
+    g2.fillStyle = '#ece4d4'; g2.textAlign = 'center';
+    g2.font = '600 34px Georgia, serif'; g2.fillText('MUSÉE DES RÉUSSITES DE L\'HUMANITÉ', 512, 70);
+    g2.strokeStyle = '#ffc857'; g2.lineWidth = 4; g2.beginPath(); g2.moveTo(90, 210); g2.lineTo(934, 210); g2.stroke();
+    [2006, 2012, 2019, 2026, 2034, 2046].forEach((y, k) => {
+      const x = 90 + k * (844 / 5);
+      g2.fillStyle = k === 5 ? '#e2542b' : '#ffc857'; g2.beginPath(); g2.arc(x, 210, k === 5 ? 14 : 9, 0, 7); g2.fill();
+      g2.fillStyle = '#ece4d4'; g2.font = '700 30px Georgia, serif'; g2.fillText(y, x, 270);
+    });
+    g2.font = 'italic 26px Georgia, serif'; g2.fillStyle = '#a59d8e'; g2.fillText('Visite guidée · samedi 14 h', 512, 340);
+    const tex = new THREE.CanvasTexture(cv); tex.anisotropy = 4;
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(7, 2.6), new THREE.MeshBasicMaterial({ map: tex }));
     board.position.set(0, 2.6, -8.2); scene.add(board);
+    // pièce de musée sur un socle : un artefact doré qui tourne lentement
+    const plinth = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 1.1, 24), new THREE.MeshLambertMaterial({ color: 0xe9e1d0 }));
+    plinth.position.set(3.6, 0.95, -6.6); scene.add(plinth);
+    artifact = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 0), new THREE.MeshLambertMaterial({ color: 0xffc857, emissive: 0x3a2600 }));
+    artifact.position.set(3.6, 1.95, -6.6); scene.add(artifact);
 
     const cols = 8, rows = Math.ceil(capacity / cols);
-    const seats = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.18, 0.85), new THREE.MeshStandardMaterial({ color: C.seat, roughness: 0.7 }), capacity);
-    const backs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.8, 0.14), new THREE.MeshStandardMaterial({ color: C.seatBack, roughness: 0.7 }), capacity);
+    // un seul matériau pour assises et dossiers = un seul shader à compiler
+    const seatMat = new THREE.MeshLambertMaterial({ color: C.seat });
+    const seats = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.18, 0.85), seatMat, capacity);
+    const backs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.9, 0.8, 0.14), seatMat, capacity);
     glowMesh = new THREE.InstancedMesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }), capacity);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0)), one = new THREE.Vector3(1, 1, 1);
     for (let i = 0; i < capacity; i++) {
@@ -70,7 +93,7 @@
 
   function makePawn(row, i) {
     const g = new THREE.Group();
-    const mat = new THREE.MeshStandardMaterial({ color: C.pawn, roughness: 0.45, metalness: 0.05 });
+    const mat = new THREE.MeshLambertMaterial({ color: C.pawn });
     const body = new THREE.Mesh(gBody, mat); body.position.y = 0.98;
     const head = new THREE.Mesh(gHead, mat); head.position.y = 1.55;
     body.userData.pawn = head.userData.pawn = g;
@@ -116,22 +139,23 @@
   const tmp = new THREE.Color(), green = new THREE.Color(C.free), gc = new THREE.Color();
   function loop(now) {
     requestAnimationFrame(loop);
-    if (!visible || now - last < minStep) return;
-    if (level === 2 && now > animUntil) return;
-    const dt = now - last; last = now;
-    if (level < 2 && ++frames > 3) {
-      sum += dt;
-      if (frames === 9) {
-        const avg = sum / 6; frames = 0; sum = 0;
-        if (avg > 35) {
-          level = avg > 80 ? 2 : level + 1;
-          pr = level === 1 ? 0.75 : 0.6; minStep = level === 1 ? 30 : 0;
-          renderer.setPixelRatio(pr); resize(); wake(400);
+    if (!visible) { last = 0; return; }
+    if (level === 2 && now > animUntil) { last = 0; return; }
+    const dt = last ? now - last : 0; last = now;
+    if (!warmUntil) warmUntil = now + 1000;
+    if (level < 2 && dt && now > warmUntil) {
+      samples.push(dt);
+      if (samples.length === 20) {
+        const med = samples.sort((x, y) => x - y)[10]; samples = [];
+        if (med > (level === 0 ? 40 : 50)) {
+          level++; pr = level === 1 ? 0.75 : 0.6;
+          renderer.setPixelRatio(pr); resize(); wake(400); warmUntil = now + 800;
         }
       }
     }
     const t = now / 1000;
     const a = reduce || level === 2 ? 0.2 : Math.sin(t * 0.12) * 0.45;
+    if (!reduce && level < 2) { artifact.rotation.y = t * 0.5; artifact.rotation.x = Math.sin(t * 0.7) * 0.3; }
     camera.position.set(Math.sin(a) * 17, 11.5, Math.cos(a) * 15);
     camera.lookAt(0, 0, -0.5);
 

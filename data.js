@@ -1,8 +1,10 @@
-/* Données sources du résultat enquêté.
+/* Données sources du résultat enquêté : le compteur « places libres » de la prochaine
+   visite guidée du Musée des réussites de l'Humanité (sujet national 2026).
    Pour brancher l'enquête sur un autre projet, il suffit de remplacer cet objet
    (même forme : une capacité + une liste de réservations). */
 window.DD_SOURCE = {
-  titre: "Atelier « Robots & Pixels » — samedi 14 h, salle B",
+  titre: "Visite guidée « 2006 → 2046 » — samedi 14 h, auditorium du musée",
+  musee: "Musée des réussites de l'Humanité",
   capacite: 40,
   // Règle de calcul affichée par l'application d'origine (volontairement naïve)
   regleAffichee: "places libres = capacité − nombre de lignes de réservation",

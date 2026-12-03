@@ -37,10 +37,10 @@ ul { padding-left: 20px; }
 <main>
 <p class="kicker">Nuit de l'Info 2026 · Défi Data Detective · BGH Experts &amp; Conseils</p>
 <h1>Peut-on faire confiance à ce résultat ?</h1>
-<p class="lead">Rapport de l'équipe ACHENAN. Application : <a href="./">L'affaire du siège fantôme</a>. Code : <a href="https://github.com/kelthoum-cyber/achenan-musee">github.com/kelthoum-cyber/achenan-musee</a>.</p>
+<p class="lead">Rapport de l'équipe ACHENAN, intégré au <b>Musée des réussites de l'Humanité</b> (sujet national). Application : <a href="./">L'affaire du siège fantôme</a>. Code : <a href="https://github.com/kelthoum-cyber/achenan-musee">github.com/kelthoum-cyber/achenan-musee</a>.</p>
 
 <h2>1. Le résultat choisi</h2>
-<p>L'application affiche le nombre de <b>places libres</b> pour un atelier de 40 places : <span class="num">12</span>. Ce chiffre est calculé par une règle simple : <code>capacité − nombre de lignes de réservation</code>. Le problème : une ligne n'est pas toujours une vraie réservation.</p>
+<p>L'application affiche le nombre de <b>places libres</b> pour la prochaine <b>visite guidée du Musée des réussites de l'Humanité</b> (sujet national 2026, 40 places dans l'auditorium) : <span class="num">12</span>. C'est le chiffre que voit un visiteur avant de réserver. Ce chiffre est calculé par une règle simple : <code>capacité − nombre de lignes de réservation</code>. Le problème : une ligne n'est pas toujours une vraie réservation.</p>
 <p>Nous avons volontairement gardé <b>un seul résultat</b>, comme le demande le défi, et nous l'avons rendu visible en 3D : chaque siège de la salle est une place, chaque ligne de réservation est un pion assis, les places libres brillent en vert et les lignes suspectes passent en rouge.</p>
 
 <h2>2. Les éléments attendus, point par point</h2>
@@ -92,14 +92,30 @@ ul { padding-left: 20px; }
 <li>Favicon manquant (erreur 404 dans la console). Correction : favicon intégré.</li>
 </ul>
 
-<h2>6. Performance</h2>
+<h2>6. Audit de performance</h2>
+<p>Mesures faites avec <b>Lighthouse 12</b> (Chromium, profils « mobile » avec 4G lente et processeur ralenti ×4, et « ordinateur »), sur le site servi compressé comme sur GitHub Pages, et un test de fluidité de la 3D (images par seconde sur 5 s) sur un <b>téléphone milieu de gamme simulé</b> (412×915, processeur ralenti ×4). L'environnement de test n'a <b>pas de carte graphique</b> : la 3D y est calculée par le processeur, ce qui est le pire cas.</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Mesure</th><th>Premières mesures</th><th>Avant l'audit</th><th>Après l'audit</th></tr></thead>
+<tbody>
+<tr><td>Lighthouse Performance, ordinateur</td><td>55</td><td>78</td><td class="ok">89</td></tr>
+<tr><td>Lighthouse Performance, mobile</td><td>47</td><td>70</td><td class="ok">74</td></tr>
+<tr><td>Temps de blocage total (TBT), mobile</td><td>6,9 s</td><td>4,6 s</td><td class="ok">1,4 s</td></tr>
+<tr><td>Temps de blocage total (TBT), ordinateur</td><td>17,7 s</td><td>0,54 s</td><td class="ok">0,28 s</td></tr>
+<tr><td>Premier affichage (FCP) ordinateur / mobile</td><td>0,8 s / 2,3 s</td><td>0,3 s / 1,2 s</td><td class="ok">0,3 s / 1,4 s</td></tr>
+<tr><td>Décalage de mise en page (CLS)</td><td>0,22</td><td>0,001</td><td class="ok">0,001</td></tr>
+<tr><td>3D sur téléphone milieu de gamme</td><td>—</td><td>35 i/s</td><td class="ok">57 i/s (médiane 16,7 ms)</td></tr>
+<tr><td>Poids total transféré</td><td>—</td><td>247 Kio</td><td class="ok">250 Kio</td></tr>
+<tr><td>Accessibilité / Bonnes pratiques / SEO</td><td>96 / 96 / 100</td><td>100 / 100 / 100</td><td class="ok">100 / 100 / 100</td></tr>
+</tbody></table></div>
+<p>Sur 250 Kio, la bibliothèque 3D en pèse 131 et n'est chargée <b>qu'après</b> l'affichage du chiffre : l'enquête est utilisable dès le premier affichage.</p>
+<h3>Ce que l'audit a trouvé et ce que nous avons corrigé</h3>
 <ul>
-<li><b>Le chiffre s'affiche avant la 3D.</b> La scène est chargée en différé, quand le navigateur est libre : rien ne bloque l'enquête.</li>
-<li><b>Sièges dessinés en une fois</b> (InstancedMesh) : 3 appels de dessin pour 40 sièges et leurs halos, au lieu de 120.</li>
-<li><b>Qualité adaptative</b> : si un appareil peine, la résolution baisse, puis la caméra s'arrête et la scène ne se redessine que quand quelque chose bouge. Rendu en pause quand la salle n'est pas à l'écran.</li>
-<li>Survol calculé seulement quand la souris bouge ; polices hébergées sur le site (aucun service tiers) et préchargées ; aucune dépendance côté serveur.</li>
+<li><b>Bug de qualité adaptative</b> : au démarrage, la compilation des shaders rendait les premières images lentes, et la scène se mettait en mode « appareil très lent » même sur un ordinateur rapide. Correction : 1 s de chauffe ignorée, puis décision sur la <b>médiane</b> de 20 images (insensible aux pics).</li>
+<li><b>Éclairage trop coûteux</b> : matériaux physiques (PBR) remplacés par des matériaux Lambert, calculés par sommet ; même rendu sur ces formes simples, beaucoup moins de calcul par pixel. Sièges et dossiers partagent un seul shader.</li>
+<li><b>Travail inutile au démarrage</b> : seuls le chiffre et l'onglet ouvert sont dessinés ; le tableau des sources et le journal sont construits à leur ouverture.</li>
+<li>Déjà en place : 3D chargée en différé, 40 sièges dessinés en 3 appels (InstancedMesh), survol calculé seulement quand la souris bouge, rendu en pause quand la salle est hors écran, polices hébergées et préchargées, aucun service tiers.</li>
 </ul>
-<p>Lighthouse (Chromium sans GPU, local avec compression comme GitHub Pages) : <b>Accessibilité 100, Bonnes pratiques 100, SEO 100</b>. Performance ordinateur 81, avec affichage du contenu en 0,3 s et décalage de mise en page quasi nul (0,001). Le score de performance est pénalisé par le rendu 3D fait au processeur dans cet environnement de test sans carte graphique ; sur un appareil réel, la 3D est calculée par la carte graphique.</p>
+<p><b>Limite connue</b> : sur mobile, la première image 3D demande la compilation des shaders (une tâche d'environ 0,6 s dans le test ralenti ×4 sans carte graphique). Elle arrive après l'affichage du chiffre et ne bloque pas la lecture ; sur un vrai téléphone, la carte graphique la réduit fortement.</p>
 
 <h2>7. Accessibilité</h2>
 <ul>
@@ -107,7 +123,8 @@ ul { padding-left: 20px; }
 <li>Le chiffre principal est annoncé à chaque changement (<code>aria-live</code>), police Atkinson Hyperlegible, contraste AA, animations coupées si l'utilisateur le demande (<code>prefers-reduced-motion</code>).</li>
 </ul>
 
-<h2>8. Technologies et adaptation</h2>
+<h2>8. Intégration au projet national et technologies</h2>
+<p>Le musée propose des visites guidées : le compteur de places est le résultat le plus regardé par les visiteurs, et le plus facile à fausser (double clic, annulation, formulaire vide). L'enquête se branche sur ce compteur : la page du musée affiche le chiffre avec son badge (« vérifié » ou « anomalies non corrigées ») et un lien « Vérifier ce chiffre ».</p>
 <p>HTML, CSS, JavaScript sans framework, three.js r128 (MIT), polices sous licence OFL. Aucune IA, aucun serveur : le site est statique sur GitHub Pages. Pour brancher l'enquête sur un autre résultat du projet, il suffit de remplacer <code>data.js</code> (une capacité et une liste de lignes) ; les détecteurs, la 3D et le journal se recalculent seuls.</p>
 <p class="noprint"><a href="./">← Retour à l'enquête</a></p>
 </main>

@@ -1,6 +1,6 @@
 # Data Detective — L'affaire du siège fantôme
 
-Défi **Data Detective : peut-on faire confiance à ce résultat ?** (BGH Experts & Conseils), Nuit de l'Info 2026, équipe ACHENAN.
+Intégré au **Musée des réussites de l'Humanité** (sujet national 2026). Défi **Data Detective : peut-on faire confiance à ce résultat ?** (BGH Experts & Conseils), Nuit de l'Info 2026, équipe ACHENAN.
 
 - Application : https://kelthoum-cyber.github.io/achenan-musee/
 - Rapport : https://kelthoum-cyber.github.io/achenan-musee/rapport.html
