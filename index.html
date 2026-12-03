@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Detective — L'affaire du siège fantôme</title>
+<meta name="description" content="Peut-on faire confiance à ce résultat ? Enquête sur un nombre de places libres : données sources, anomalies rejouées, décisions tracées.">
+<link rel="preload" href="fonts/fraunces-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%8E%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div id="stage"><canvas id="room" aria-label="Salle 3D : un siège par place, les places libres brillent en vert, les réservations suspectes en rouge"></canvas></div>
+<div id="tip" hidden></div>
+
+<header class="top">
+  <p class="kicker">Nuit de l'Info 2026 · Défi Data Detective</p>
+  <h1>L'affaire du <em>siège fantôme</em></h1>
+</header>
+
+<section class="result" aria-live="polite">
+  <p class="res-title" id="res-title"></p>
+  <div class="res-main"><b id="res-value">12</b><span>places libres<br><small>sur <span id="res-cap"></span></small></span></div>
+  <p id="res-badge" class="badge"></p>
+  <dl class="res-meta">
+    <div><dt>Résultat d'origine</dt><dd id="res-origin"></dd></div>
+    <div><dt>Corrigé estimé</dt><dd id="res-est"></dd></div>
+  </dl>
+  <p class="res-acc" id="res-acc"></p>
+  <button id="investigate" class="btn primary">🔎 Vérifier ce chiffre</button>
+  <p class="legend"><span><i class="dot free"></i> place libre</span><span><i class="dot sus"></i> suspecte</span><span><i class="dot ok"></i> réservation</span></p>
+</section>
+
+<aside id="panel" aria-label="Dossier d'enquête">
+  <nav class="tabs" role="tablist">
+    <button data-tab="p-source" role="tab" aria-selected="false">1 · Sources</button>
+    <button data-tab="p-cases" role="tab" aria-selected="true">2 · Indices <span class="count" id="case-count"></span></button>
+    <button data-tab="p-journal" role="tab" aria-selected="false">3 · Journal</button>
+    <button id="close-panel" class="x" aria-label="Fermer le dossier">✕</button>
+  </nav>
+
+  <section class="pane" id="p-source" hidden>
+    <h2>D'où vient ce chiffre ?</h2>
+    <div class="rules">
+      <div class="r bad"><span>Règle de l'application</span><p id="rule-shown"></p><code id="calc-shown"></code></div>
+      <div class="r good"><span>Règle vérifiée</span><p id="rule-fixed"></p><code id="calc-fixed"></code></div>
+    </div>
+    <h3>Données brutes · <span id="src-count"></span> lignes</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>N°</th><th>Nom</th><th>E-mail</th><th>Statut</th><th>Heure</th><th></th></tr></thead>
+      <tbody id="src-body"></tbody>
+    </table></div>
+  </section>
+
+  <section class="pane" id="p-cases">
+    <h2>Les indices</h2>
+    <p class="intro">Chaque indice vient d'un détecteur qui lit les données. Rejouez le cas pour voir son effet, puis décidez.</p>
+    <div id="cases"></div>
+    <div class="lab">
+      <h3>🧪 Labo</h3>
+      <p>Testez les détecteurs : injectez un nouveau doublon (copie d'une réservation, e-mail en majuscules, 3 s plus tard).</p>
+      <button id="inject" class="btn">Injecter un doublon</button>
+      <button id="reset" class="btn ghost">Réinitialiser l'enquête</button>
+    </div>
+  </section>
+
+  <section class="pane" id="p-journal" hidden>
+    <h2>Journal de l'enquête</h2>
+    <p class="intro">Chaque rejeu et chaque décision, avec sa raison. Conservé dans ce navigateur.</p>
+    <button id="export" class="btn">⬇ Exporter le journal (JSON)</button>
+    <ol id="journal"></ol>
+    <p class="intro"><a href="rapport.html">Lire le rapport du défi →</a></p>
+  </section>
+</aside>
+
+<script defer src="data.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>
