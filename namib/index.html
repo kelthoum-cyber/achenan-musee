@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b1410">
-<title>NAMIB · Cockpit de l'explorateur</title>
+<meta name="theme-color" content="#c8642e">
+<title>Namib Cockpit</title>
 <meta name="description" content="Assistance numérique d'un explorateur en conditions extrêmes : cockpit, robots, check-lists, paquetage de sortie, télé-assistance vie. Nuit de l'Info 2026, sujet 2018.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Rye&family=Zilla+Slab:ital,wght@0,500;0,700;1,500&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
 <!-- Desktop-only presentation column -->
 <aside class="pitch">
   <p class="pitch-kicker">Nuit de l'Info 2026 · Sujet 2018 · Équipe ACHENAN</p>
-  <h1 class="pitch-title">NAMIB<span>cockpit</span></h1>
+  <h1 class="pitch-title">Namib<span>Cockpit de l'explorateur</span></h1>
   <p class="pitch-lead">L'assistance numérique de Stéphane Lévin pour <em>« Seul dans le Namib »</em> : 121 jours en solitaire, +70&nbsp;°C au sol, hygrométrie sous 10&nbsp;%.</p>
   <ol class="pitch-list">
     <li><b>Cockpit</b> météo, position, physiologie et risque de coup de chaleur, avec une recommandation claire.</li>
@@ -57,6 +57,13 @@
 
       <!-- ============ COCKPIT ============ -->
       <section class="screen active" id="s-cockpit" data-title="Cockpit">
+        <div class="hero" id="hero">
+          <div class="hero-top"><span class="rec"><i></i>Direct</span><span class="hero-cap">Caméra QrX16 · crête nord</span></div>
+          <div class="hero-bottom">
+            <div class="hero-temp"><b id="heroTemp">44°</b><small>air · <span id="heroSun">soleil</span></small></div>
+            <div class="hero-who">Stéphane Lévin<small id="heroPos">sur la crête · 90 m du camp</small></div>
+          </div>
+        </div>
         <div class="verdict" id="verdict">
           <div class="verdict-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ring-bg"/><circle cx="60" cy="60" r="52" class="ring-fg" id="riskRing"/></svg><div class="verdict-num"><b id="riskNum">0</b><small>risque</small></div></div>
           <div class="verdict-text">
@@ -295,9 +302,10 @@
           <button class="btn" data-sim="dehyd">Déshydratation</button>
           <button class="btn" data-sim="faint">Malaise (homme-mort)</button>
           <button class="btn" data-sim="sat">Coupure satellite</button>
-          <button class="btn" data-sim="night">Passer à la nuit</button>
+          <button class="btn" data-sim="night">Passer à la nuit (21:30)</button>
           <button class="btn" data-sim="reset">Tout réinitialiser</button>
         </div>
+        <label class="range"><span>Heure de la mission</span><input type="range" id="hourRange" min="0" max="1430" step="10"><b id="hourTxt">16:50</b></label>
         <label class="toggle"><input type="checkbox" id="voiceToggle" checked> Alertes vocales</label>
         <label class="toggle"><input type="checkbox" id="fastToggle"> Temps accéléré (×60)</label>
       </div>
@@ -307,6 +315,8 @@
   </div>
 </div>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script src="app.js"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>

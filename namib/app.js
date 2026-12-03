@@ -28,7 +28,7 @@ function fitCanvas(c) {
 const CAMP = { lat: -24.7275, lon: 15.2950 };          // près de Sossusvlei, Namibie
 const M_PER_UNIT = 5;                                  // carte : 1 unité SVG = 5 m
 const S = {
-  min: 14 * 60 + 20,            // horloge de mission (minutes)
+  min: 16 * 60 + 50,            // horloge de mission (minutes)
   day: 37,
   fast: false,
   heat: 0, storm: 0, stormEta: null, forcedNight: false,
@@ -268,28 +268,28 @@ function buildMapBase() {
   for (let i = 0; i < 16; i++) {
     const y0 = 20 + i * 26; let d = `M -10 ${y0}`;
     for (let x = 0; x <= 420; x += 20) d += ` L ${x} ${(y0 + Math.sin(x / 38 + i * 1.3) * 9 + Math.sin(x / 13 + i) * 3).toFixed(1)}`;
-    dunes += `<path d="${d}" fill="none" stroke="#d8913d" stroke-opacity="${(0.10 + (i % 3) * 0.05).toFixed(2)}" stroke-width="${i % 3 ? 1 : 2}"/>`;
+    dunes += `<path d="${d}" fill="none" stroke="#a8461c" stroke-opacity="${(0.10 + (i % 3) * 0.05).toFixed(2)}" stroke-width="${i % 3 ? 1 : 2}"/>`;
   }
   svg.innerHTML = `
   <defs>
-    <radialGradient id="sandG" cx="40%" cy="40%" r="80%"><stop offset="0" stop-color="#4a3220"/><stop offset="1" stop-color="#22170f"/></radialGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#efe2c8" stroke-opacity=".05"/></pattern>
+    <radialGradient id="sandG" cx="40%" cy="40%" r="80%"><stop offset="0" stop-color="#f5e0b4"/><stop offset="1" stop-color="#dcae70"/></radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#3a2614" stroke-opacity=".05"/></pattern>
   </defs>
   <rect width="400" height="400" fill="url(#sandG)"/>${dunes}<rect width="400" height="400" fill="url(#grid)"/>
-  <path d="M200 200 C 240 170, 280 140, 300 100 S 360 40, 410 20" fill="none" stroke="#efe2c8" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>
-  <text x="352" y="44" fill="#efe2c8" font-size="10" font-family="JetBrains Mono" opacity=".8">J1 →</text>
-  <circle cx="200" cy="200" r="8" fill="none" stroke="#93b27c" stroke-dasharray="2 3" opacity=".35" transform="scale(1)" id="perimeter"/>
-  <circle cx="200" cy="200" r="40" fill="none" stroke="#93b27c" stroke-opacity=".35" stroke-dasharray="3 4"/>
-  <g transform="translate(200 200)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#e3c48d"/><path d="M-5 4 0-5 5 4z" fill="#15100c"/></g>
-  <text x="200" y="226" text-anchor="middle" fill="#e3c48d" font-size="10" font-family="Barlow Condensed" letter-spacing="1.5">CAMP</text>
-  <g transform="translate(${HELI.x} ${HELI.y})"><circle r="12" fill="none" stroke="#86a9c4" stroke-width="2"/><text y="4" text-anchor="middle" fill="#86a9c4" font-size="12" font-weight="700" font-family="Barlow Condensed">H</text></g>
-  <text x="${HELI.x}" y="${HELI.y + 26}" text-anchor="middle" fill="#86a9c4" font-size="9" font-family="Barlow Condensed" letter-spacing="1">HÉLISURFACE</text>
-  <g transform="translate(372 368)"><path d="M0-16 6 4 0 0-6 4z" fill="#efe2c8"/><text y="14" text-anchor="middle" fill="#efe2c8" font-size="9" font-family="JetBrains Mono">N</text></g>
-  <g transform="translate(16 380)"><path d="M0 0h40" stroke="#efe2c8" stroke-width="2"/><path d="M0-4v8M40-4v8" stroke="#efe2c8"/><text x="46" y="4" fill="#efe2c8" font-size="9" font-family="JetBrains Mono">200 m</text></g>
+  <path d="M200 200 C 240 170, 280 140, 300 100 S 360 40, 410 20" fill="none" stroke="#3a2614" stroke-width="2" stroke-dasharray="6 5" opacity=".7"/>
+  <text x="352" y="44" fill="#3a2614" font-size="10" font-family="JetBrains Mono" opacity=".8">J1 →</text>
+  <circle cx="200" cy="200" r="8" fill="none" stroke="#477a33" stroke-dasharray="2 3" opacity=".35" transform="scale(1)" id="perimeter"/>
+  <circle cx="200" cy="200" r="40" fill="none" stroke="#477a33" stroke-opacity=".35" stroke-dasharray="3 4"/>
+  <g transform="translate(200 200)"><rect x="-9" y="-9" width="18" height="18" rx="3" fill="#3a2614"/><path d="M-5 4 0-5 5 4z" fill="#f5e0b4"/></g>
+  <text x="200" y="226" text-anchor="middle" fill="#3a2614" font-size="10" font-family="Barlow Condensed" letter-spacing="1.5">CAMP</text>
+  <g transform="translate(${HELI.x} ${HELI.y})"><circle r="12" fill="none" stroke="#2c6fa3" stroke-width="2"/><text y="4" text-anchor="middle" fill="#2c6fa3" font-size="12" font-weight="700" font-family="Barlow Condensed">H</text></g>
+  <text x="${HELI.x}" y="${HELI.y + 26}" text-anchor="middle" fill="#2c6fa3" font-size="9" font-family="Barlow Condensed" letter-spacing="1">HÉLISURFACE</text>
+  <g transform="translate(372 368)"><path d="M0-16 6 4 0 0-6 4z" fill="#3a2614"/><text y="14" text-anchor="middle" fill="#3a2614" font-size="9" font-family="JetBrains Mono">N</text></g>
+  <g transform="translate(16 380)"><path d="M0 0h40" stroke="#3a2614" stroke-width="2"/><path d="M0-4v8M40-4v8" stroke="#3a2614"/><text x="46" y="4" fill="#3a2614" font-size="9" font-family="JetBrains Mono">200 m</text></g>
   <g id="snakeMark"></g>
-  <g id="chMark"><circle r="5" fill="#93b27c"/><circle r="9" fill="none" stroke="#93b27c" opacity=".5"><animate attributeName="r" values="5;14" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="1.6s" repeatCount="indefinite"/></circle></g>
-  <g id="qMark"><rect x="-7" y="-5" width="14" height="10" rx="2" fill="#d8913d"/><text y="-9" text-anchor="middle" fill="#d8913d" font-size="8" font-family="JetBrains Mono">QrX16</text></g>
-  <g id="meMark"><circle r="14" fill="#efe2c8" opacity=".12"/><circle r="6" fill="#efe2c8" stroke="#15100c" stroke-width="2"/></g>`;
+  <g id="chMark"><circle r="5" fill="#477a33"/><circle r="9" fill="none" stroke="#477a33" opacity=".5"><animate attributeName="r" values="5;14" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="1.6s" repeatCount="indefinite"/></circle></g>
+  <g id="qMark"><rect x="-7" y="-5" width="14" height="10" rx="2" fill="#a8461c"/><text y="-9" text-anchor="middle" fill="#a8461c" font-size="8" font-family="JetBrains Mono">QrX16</text></g>
+  <g id="meMark"><circle r="14" fill="#3a2614" opacity=".12"/><circle r="6" fill="#3a2614" stroke="#f5e0b4" stroke-width="2"/></g>`;
   $("#route").innerHTML = ROUTE.map(r => `<li><span class="d">${r.d}</span><span>${r.name}<small>${r.km} km · ${r.note}</small></span><span class="st">prévu</span></li>`).join("");
 }
 function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y) * M_PER_UNIT; }
@@ -305,7 +305,7 @@ function drawMap() {
   $("#chMark").setAttribute("transform", `translate(${ch.x.toFixed(1)} ${ch.y.toFixed(1)})`);
   $("#qMark").setAttribute("transform", `translate(${S.q.x.toFixed(1)} ${S.q.y.toFixed(1)})`);
   $("#meMark").setAttribute("transform", `translate(${S.me.x.toFixed(1)} ${S.me.y.toFixed(1)})`);
-  $("#snakeMark").innerHTML = S.snake ? `<g transform="translate(${S.snake.x} ${S.snake.y})"><circle r="16" fill="#d4513a" opacity=".18"><animate attributeName="r" values="10;20;10" dur="1.2s" repeatCount="indefinite"/></circle><path d="M-8 3c3-6 5 4 8-2s5 4 8-2" fill="none" stroke="#ff8f7a" stroke-width="2.2" stroke-linecap="round"/></g>` : "";
+  $("#snakeMark").innerHTML = S.snake ? `<g transform="translate(${S.snake.x} ${S.snake.y})"><circle r="16" fill="#c23b22" opacity=".18"><animate attributeName="r" values="10;20;10" dur="1.2s" repeatCount="indefinite"/></circle><path d="M-8 3c3-6 5 4 8-2s5 4 8-2" fill="none" stroke="#c23b22" stroke-width="2.2" stroke-linecap="round"/></g>` : "";
   const ll = realGPS || toLatLon(S.me);
   $("#posTxt").textContent = `${dms(ll.lat, "N", "S")} ${dms(ll.lon, "E", "O")}`;
   $("#distCamp").textContent = fmtDist(dist(S.me, CAMPP));
@@ -610,7 +610,7 @@ function updateFatigue() {
 }
 $("#fatigueBtn").addEventListener("click", () => setFatigue($("#fatigue").hidden));
 $("#fExit").addEventListener("click", () => setFatigue(false));
-$("#fOk").addEventListener("click", () => { S.alerts = []; showStrip(); markAlive(); transmit("ok", "Explorateur : « je vais bien »"); updateFatigue(); });
+$("#fOk").addEventListener("click", () => { S.alerts = []; S.sos = false; showStrip(); markAlive(); transmit("ok", "Explorateur : « je vais bien »"); updateFatigue(); });
 $("#fWater").addEventListener("click", drink);
 $("#fSos").addEventListener("click", () => triggerSOS("SOS depuis le mode fatigue"));
 function drink() { S.phys.hyd = clamp(S.phys.hyd + 5, 0, 100); S.water = Math.max(0, S.water - 0.5); toast("+0,5 L noté. Hydratation " + Math.round(S.phys.hyd) + " %"); transmit("", "Hydratation : +0,5 L"); renderCockpit(); updateFatigue(); }
@@ -645,7 +645,7 @@ const SIM = {
     else { toast("Liaison satellite coupée : les messages sont mis en file d'attente."); }
     renderLog(); renderHQ();
   },
-  night() { S.min = Math.floor(S.min / 1440) * 1440 + 23 * 60; buildHist(); tick(true); toast("Il est 23:00."); },
+  night() { S.min = Math.floor(S.min / 1440) * 1440 + 21 * 60 + 30; buildHist(); tick(true); toast("Il est 21:30. Les étoiles sont sorties."); },
   reset() { try { Object.keys(localStorage).filter(k => k.startsWith("namib.")).forEach(k => localStorage.removeItem(k)); } catch {} location.reload(); },
 };
 
@@ -692,7 +692,7 @@ function tick(force) {
   stepPhysics(Math.max(dm, 1 / 60));
   $("#clock").textContent = fmtTime(S.min);
   $("#missionDay").textContent = `Jour ${S.day} / 121`;
-  $("#app").classList.toggle("night", isNight());
+  pushScene();
   satCountdown = satCountdown <= 0 ? 15 * 60 : satCountdown - (S.fast ? 60 : 1);
   if (satCountdown === 0 && S.sat) transmit("ok", `Synchro auto · FC ${Math.round(S.phys.hr)}, T° ${S.phys.core.toFixed(1)}, hydra ${Math.round(S.phys.hyd)} %, risque ${S.risk}`);
   renderAll();
@@ -703,6 +703,16 @@ function tick(force) {
   if (secs === 40 && !S.snake && !sessionStorage.getItem("namib.snake")) { try { sessionStorage.setItem("namib.snake", 1); } catch {} SIM.snake(); }
   if (secs % 6 === 0) renderForecast();
 }
+function pushScene() {
+  const hour = (S.min / 60) % 24, e = S.env;
+  $("#heroTemp").textContent = Math.round(e.air) + "°";
+  $("#heroSun").textContent = isNight() ? "nuit · " + e.hum + " % d'humidité" : "sol " + Math.round(e.ground) + "° · UV " + Math.round(e.uv);
+  $("#heroPos").textContent = S.sos ? "SOS · QrX16 en route" : S.faint ? "immobile depuis longtemps" : "sur la crête · " + fmtDist(dist(S.me, CAMPP)) + " du camp";
+  const hr = $("#hourRange"); if (hr && document.activeElement !== hr) hr.value = Math.round((S.min % 1440) / 10) * 10;
+  $("#hourTxt").textContent = fmtTime(S.min);
+  if (window.NamibScene) NamibScene.update({ hour, wind: e.wind, storm: S.storm, snake: !!S.snake, sos: S.sos, faint: !!S.faint, qMode: S.q.mode, heat: clamp((e.air - 28) / 16, 0, 1) });
+}
+$("#hourRange").addEventListener("input", e => { S.min = Math.floor(S.min / 1440) * 1440 + +e.target.value; histData = null; tick(true); });
 function renderAll() {
   renderCockpit();
   const active = $(".screen.active").id;
