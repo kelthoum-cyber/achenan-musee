@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Écume · carnet de surf</title>
+<meta name="description" content="Écume accompagne les surfeur·euse·s avant, pendant et après leur session, et remonte des données utiles à Surfrider Foundation sur la qualité des eaux.">
+<meta name="theme-color" content="#0f2a3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f2a3a'/%3E%3Cpath d='M8 40c8 0 10-14 22-14 9 0 12 8 8 12-3 3-8 1-8-3 0 0 6 13 26 9v12H8z' fill='%23f4efe6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <svg class="top-waves" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
+      <path class="w1" d="M0 30 Q 50 10 100 30 T 200 30 T 300 30 T 400 30 V60 H0Z"/>
+      <path class="w2" d="M0 40 Q 50 22 100 40 T 200 40 T 300 40 T 400 40 V60 H0Z"/>
+    </svg>
+    <div class="top-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M6 42c8 0 10-15 23-15 9 0 12 8 8 12-3 3-8 1-8-3 0 0 6 13 29 9v13H6z" fill="currentColor"/></svg>
+        </span>
+        <div>
+          <strong>Écume</strong>
+          <small>le carnet de session · avec Surfrider</small>
+        </div>
+      </div>
+      <button class="avatar" id="btnProfile" aria-label="Mon profil"><span id="avatarInitial">?</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ AVANT : SPOTS ============ -->
+    <section class="screen active" id="screen-spots" aria-labelledby="h-spots">
+      <div class="hello">
+        <p class="eyebrow" id="helloDate"></p>
+        <h1 id="h-spots"><span id="helloName">Salut</span>, on va à l'eau ?</h1>
+      </div>
+
+      <div class="health-card hidden" id="healthCard"></div>
+
+      <div class="spot-strip" id="spotStrip" role="listbox" aria-label="Choisir un spot"></div>
+
+      <article class="cond" id="condCard" aria-live="polite">
+        <div class="cond-head">
+          <div>
+            <h2 id="condSpot">…</h2>
+            <p class="muted" id="condMeta">Chargement des conditions…</p>
+          </div>
+          <div class="score" id="condScore" aria-label="Note de la session"></div>
+        </div>
+        <div class="cond-grid">
+          <div class="metric">
+            <span class="metric-label">Houle</span>
+            <span class="metric-val" id="mWave">–</span>
+            <span class="metric-sub" id="mWaveSub"></span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Vent</span>
+            <span class="metric-val" id="mWind">–</span>
+            <span class="metric-sub" id="mWindSub"></span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Eau</span>
+            <span class="metric-val" id="mWater">–</span>
+            <span class="metric-sub" id="mWaterSub">température</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Air</span>
+            <span class="metric-val" id="mAir">–</span>
+            <span class="metric-sub" id="mAirSub"></span>
+          </div>
+        </div>
+        <div class="tide">
+          <div class="tide-head"><span class="metric-label">Marée · 24 h</span><span class="metric-sub" id="tideNow"></span></div>
+          <svg id="tideSvg" viewBox="0 0 320 80" preserveAspectRatio="none" role="img" aria-label="Courbe de marée"></svg>
+          <div class="tide-axis"><span>maintenant</span><span>+6 h</span><span>+12 h</span><span>+18 h</span><span>+24 h</span></div>
+        </div>
+        <div class="quality" id="qualityBox"></div>
+        <p class="src muted" id="condSrc"></p>
+      </article>
+
+      <button class="cta" id="btnGo">
+        <span>Je vais à l'eau</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="link-btn" id="btnPast">J'ai oublié de lancer le chrono : ajouter une session passée</button>
+    </section>
+
+    <!-- ============ PENDANT : SESSION ============ -->
+    <section class="screen" id="screen-session" aria-labelledby="h-session">
+      <div class="session-idle" id="sessionIdle">
+        <h1 id="h-session">Session</h1>
+        <p class="muted">Lance le chrono en entrant dans l'eau. Range ton téléphone, on s'occupe du reste. Au retour, 20 secondes pour raconter ta session.</p>
+        <label class="field">
+          <span>Spot</span>
+          <select id="sessSpot"></select>
+        </label>
+        <label class="field">
+          <span>Pratique</span>
+          <div class="chips single" id="sessActivity"></div>
+        </label>
+        <button class="big-round" id="btnStart" aria-label="Démarrer la session">
+          <span>Go</span>
+        </button>
+      </div>
+
+      <div class="session-live hidden" id="sessionLive">
+        <p class="eyebrow">À l'eau depuis</p>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 200 200" class="ring" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" class="ring-bg"/>
+            <circle cx="100" cy="100" r="88" class="ring-fg" id="ringFg"/>
+          </svg>
+          <div class="ring-center">
+            <div class="timer" id="timer" role="timer">00:00:00</div>
+            <div class="muted" id="liveSpot"></div>
+          </div>
+        </div>
+        <p class="muted small" id="liveStart"></p>
+        <button class="cta stop" id="btnStop">Je sors de l'eau</button>
+      </div>
+    </section>
+
+    <!-- ============ APRÈS : CARNET ============ -->
+    <section class="screen" id="screen-log" aria-labelledby="h-log">
+      <h1 id="h-log">Mon carnet</h1>
+      <div class="level" id="levelCard"></div>
+      <div class="stats" id="statsGrid"></div>
+      <article class="panel">
+        <h3>Heures dans l'eau, 12 derniers mois</h3>
+        <svg id="myChart" viewBox="0 0 340 140" role="img" aria-label="Heures dans l'eau par mois"></svg>
+      </article>
+      <article class="panel">
+        <h3>Badges</h3>
+        <div class="badges" id="badges"></div>
+      </article>
+      <article class="panel">
+        <h3>Sessions</h3>
+        <ul class="sess-list" id="sessList"></ul>
+      </article>
+    </section>
+
+    <!-- ============ SURFRIDER : DONNÉES ============ -->
+    <section class="screen" id="screen-data" aria-labelledby="h-data">
+      <p class="eyebrow">Espace Surfrider Foundation</p>
+      <h1 id="h-data">Ce que l'eau nous dit</h1>
+      <p class="muted">Données agrégées et anonymisées de toute la communauté Écume (vos sessions + communauté de démonstration).</p>
+
+      <div class="filters">
+        <label class="field compact"><span>Spot</span><select id="fSpot"></select></label>
+        <label class="field compact"><span>Période</span>
+          <select id="fPeriod">
+            <option value="12">12 derniers mois</option>
+            <option value="6">6 derniers mois</option>
+            <option value="3">3 derniers mois</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="kpis" id="kpis"></div>
+
+      <article class="panel">
+        <h3>Les surfeurs sont à l'eau toute l'année</h3>
+        <p class="muted small">Heures d'exposition par mois. La zone claire = la seule période de surveillance officielle des eaux de baignade (saison estivale).</p>
+        <svg id="monthChart" viewBox="0 0 340 170" role="img" aria-label="Heures d'exposition par mois"></svg>
+        <p class="insight" id="winterInsight"></p>
+      </article>
+
+      <article class="panel">
+        <h3>Carte des signalements</h3>
+        <div id="map" role="region" aria-label="Carte des spots"></div>
+        <p class="muted small">Taille du cercle = heures d'exposition · couleur = part des sessions avec pollution signalée.</p>
+      </article>
+
+      <div class="two">
+        <article class="panel">
+          <h3>Symptômes après session</h3>
+          <div id="symChart" class="hbars"></div>
+        </article>
+        <article class="panel">
+          <h3>Pollutions observées</h3>
+          <div id="polChart" class="hbars"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <h3>Produits utilisés le jour de la session</h3>
+        <div id="prodChart" class="hbars"></div>
+      </article>
+
+      <article class="panel">
+        <h3>Fréquentation moyenne observée</h3>
+        <div id="crowdBox" class="crowd"></div>
+      </article>
+
+      <article class="panel export">
+        <h3>Exporter</h3>
+        <p class="muted small">Format prêt pour un tableur, avec les mêmes champs que la fiche papier Surfrider (ville, spot, waterman, date, heure début/fin, durée hh:mm, fréquentation, produits).</p>
+        <div class="row">
+          <button class="btn" id="btnCsv">Télécharger CSV</button>
+          <button class="btn ghost" id="btnJson">Télécharger JSON</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab active" data-screen="spots"><svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-3 6-3s3 3 6 3 3-3 6-3M2 20c3 0 3-3 6-3s3 3 6 3 3-3 6-3M12 3v5M7 5l1.5 2M17 5l-1.5 2"/></svg><span>Avant</span></button>
+    <button class="tab" data-screen="session"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>Session</span></button>
+    <button class="tab" data-screen="log"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Carnet</span></button>
+    <button class="tab" data-screen="data"><svg viewBox="0 0 24 24"><path d="M12 2c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg><span>Surfrider</span></button>
+  </nav>
+</div>
+
+<!-- Debrief sheet -->
+<div class="sheet-backdrop hidden" id="sheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grip"></div>
+    <div class="steps" id="steps"><span class="on"></span><span></span><span></span></div>
+    <form id="debrief">
+      <div class="step" data-step="0">
+        <h2 id="sheetTitle">L'eau, aujourd'hui ?</h2>
+        <p class="muted small" id="debriefMeta"></p>
+        <div class="past-fields hidden" id="pastFields">
+          <label class="field"><span>Spot</span><select id="pSpot"></select></label>
+          <div class="row">
+            <label class="field"><span>Date</span><input type="date" id="pDate"></label>
+            <label class="field"><span>Début</span><input type="time" id="pStart" value="09:00"></label>
+            <label class="field"><span>Fin</span><input type="time" id="pEnd" value="10:30"></label>
+          </div>
+        </div>
+        <p class="q">Qualité de l'eau ressentie</p>
+        <div class="rating" id="waterRating"></div>
+        <p class="q">Tu as vu… <span class="muted small">(plusieurs choix)</span></p>
+        <div class="chips" id="pollution"></div>
+      </div>
+      <div class="step hidden" data-step="1">
+        <h2>Du monde sur le spot ?</h2>
+        <p class="muted small">Une estimation suffit.</p>
+        <div class="steppers" id="crowd"></div>
+      </div>
+      <div class="step hidden" data-step="2">
+        <h2>Et toi ?</h2>
+        <p class="q">Produits utilisés dans la journée</p>
+        <div class="chips" id="products"></div>
+        <p class="q">Un mot sur ta session <span class="muted small">(facultatif)</span></p>
+        <textarea id="note" rows="2" placeholder="Ex. gros set à marée montante, sac plastique au pic…"></textarea>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn ghost" id="btnBack">Retour</button>
+        <button type="button" class="btn" id="btnNext">Suivant</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Profile / onboarding -->
+<div class="sheet-backdrop hidden" id="profileSheet">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="sheet-grip"></div>
+    <h2 id="profileTitle">Bienvenue sur Écume</h2>
+    <p class="muted">Avant la session : houle, vent, marée au même endroit. Après : 20 secondes pour décrire l'eau. Tes données aident <strong>Surfrider Foundation</strong> à demander une surveillance des eaux toute l'année, pas seulement l'été.</p>
+    <label class="field"><span>Ton prénom ou pseudo (waterman)</span><input id="profName" maxlength="24" placeholder="Ex. Inès" autocomplete="nickname"></label>
+    <label class="field"><span>Spot favori</span><select id="profSpot"></select></label>
+    <label class="check"><input type="checkbox" id="profShare" checked> Partager mes sessions de façon anonyme avec Surfrider</label>
+    <div class="sheet-actions">
+      <button type="button" class="btn ghost hidden" id="btnReset">Effacer mes données</button>
+      <button type="button" class="btn" id="btnSaveProfile">C'est parti</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
