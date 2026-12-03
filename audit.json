@@ -1,0 +1,246 @@
+{
+ "seuil": 1900,
+ "regle": "chaque page <= 2/3 de la précédente, ou <= seuil",
+ "pages": [
+  {
+   "page": "index.html",
+   "salle": "accueil",
+   "niveau": 0,
+   "brut": 14223,
+   "gzip": 5474,
+   "gzip1": 5812,
+   "gzip9": 5469,
+   "brotli": 4734
+  },
+  {
+   "page": "accueil-1.html",
+   "salle": "accueil",
+   "niveau": 1,
+   "brut": 6356,
+   "gzip": 3263,
+   "gzip1": 3354,
+   "gzip9": 3263,
+   "brotli": 2787
+  },
+  {
+   "page": "accueil-2.html",
+   "salle": "accueil",
+   "niveau": 2,
+   "brut": 3744,
+   "gzip": 2077,
+   "gzip1": 2105,
+   "gzip9": 2077,
+   "brotli": 1731
+  },
+  {
+   "page": "accueil-3.html",
+   "salle": "accueil",
+   "niveau": 3,
+   "brut": 3342,
+   "gzip": 1820,
+   "gzip1": 1847,
+   "gzip9": 1820,
+   "brotli": 1505
+  },
+  {
+   "page": "crispr-0.html",
+   "salle": "crispr",
+   "niveau": 0,
+   "brut": 12882,
+   "gzip": 5185,
+   "gzip1": 5483,
+   "gzip9": 5188,
+   "brotli": 4453
+  },
+  {
+   "page": "crispr-1.html",
+   "salle": "crispr",
+   "niveau": 1,
+   "brut": 6614,
+   "gzip": 3319,
+   "gzip1": 3400,
+   "gzip9": 3319,
+   "brotli": 2782
+  },
+  {
+   "page": "crispr-2.html",
+   "salle": "crispr",
+   "niveau": 2,
+   "brut": 3757,
+   "gzip": 2068,
+   "gzip1": 2088,
+   "gzip9": 2068,
+   "brotli": 1734
+  },
+  {
+   "page": "crispr-3.html",
+   "salle": "crispr",
+   "niveau": 3,
+   "brut": 3356,
+   "gzip": 1836,
+   "gzip1": 1857,
+   "gzip9": 1836,
+   "brotli": 1515
+  },
+  {
+   "page": "trou-noir-0.html",
+   "salle": "trou-noir",
+   "niveau": 0,
+   "brut": 13406,
+   "gzip": 5253,
+   "gzip1": 5583,
+   "gzip9": 5248,
+   "brotli": 4555
+  },
+  {
+   "page": "trou-noir-1.html",
+   "salle": "trou-noir",
+   "niveau": 1,
+   "brut": 6434,
+   "gzip": 3193,
+   "gzip1": 3279,
+   "gzip9": 3193,
+   "brotli": 2715
+  },
+  {
+   "page": "trou-noir-2.html",
+   "salle": "trou-noir",
+   "niveau": 2,
+   "brut": 3755,
+   "gzip": 2049,
+   "gzip1": 2076,
+   "gzip9": 2049,
+   "brotli": 1705
+  },
+  {
+   "page": "trou-noir-3.html",
+   "salle": "trou-noir",
+   "niveau": 3,
+   "brut": 3413,
+   "gzip": 1824,
+   "gzip1": 1849,
+   "gzip9": 1824,
+   "brotli": 1488
+  },
+  {
+   "page": "alphafold-0.html",
+   "salle": "alphafold",
+   "niveau": 0,
+   "brut": 13265,
+   "gzip": 5177,
+   "gzip1": 5441,
+   "gzip9": 5175,
+   "brotli": 4442
+  },
+  {
+   "page": "alphafold-1.html",
+   "salle": "alphafold",
+   "niveau": 1,
+   "brut": 6202,
+   "gzip": 3223,
+   "gzip1": 3306,
+   "gzip9": 3223,
+   "brotli": 2683
+  },
+  {
+   "page": "alphafold-2.html",
+   "salle": "alphafold",
+   "niveau": 2,
+   "brut": 3720,
+   "gzip": 2036,
+   "gzip1": 2061,
+   "gzip9": 2036,
+   "brotli": 1692
+  },
+  {
+   "page": "alphafold-3.html",
+   "salle": "alphafold",
+   "niveau": 3,
+   "brut": 3354,
+   "gzip": 1823,
+   "gzip1": 1848,
+   "gzip9": 1823,
+   "brotli": 1497
+  },
+  {
+   "page": "soleil-0.html",
+   "salle": "soleil",
+   "niveau": 0,
+   "brut": 12826,
+   "gzip": 5107,
+   "gzip1": 5347,
+   "gzip9": 5104,
+   "brotli": 4441
+  },
+  {
+   "page": "soleil-1.html",
+   "salle": "soleil",
+   "niveau": 1,
+   "brut": 6198,
+   "gzip": 3195,
+   "gzip1": 3266,
+   "gzip9": 3195,
+   "brotli": 2708
+  },
+  {
+   "page": "soleil-2.html",
+   "salle": "soleil",
+   "niveau": 2,
+   "brut": 3748,
+   "gzip": 2040,
+   "gzip1": 2067,
+   "gzip9": 2040,
+   "brotli": 1707
+  },
+  {
+   "page": "soleil-3.html",
+   "salle": "soleil",
+   "niveau": 3,
+   "brut": 3336,
+   "gzip": 1820,
+   "gzip1": 1845,
+   "gzip9": 1820,
+   "brotli": 1505
+  },
+  {
+   "page": "ville-0.html",
+   "salle": "ville",
+   "niveau": 0,
+   "brut": 15863,
+   "gzip": 5268,
+   "gzip1": 5624,
+   "gzip9": 5241,
+   "brotli": 4434
+  },
+  {
+   "page": "ville-1.html",
+   "salle": "ville",
+   "niveau": 1,
+   "brut": 6263,
+   "gzip": 3206,
+   "gzip1": 3291,
+   "gzip9": 3206,
+   "brotli": 2717
+  },
+  {
+   "page": "ville-2.html",
+   "salle": "ville",
+   "niveau": 2,
+   "brut": 3764,
+   "gzip": 2027,
+   "gzip1": 2055,
+   "gzip9": 2027,
+   "brotli": 1694
+  },
+  {
+   "page": "ville-3.html",
+   "salle": "ville",
+   "niveau": 3,
+   "brut": 3287,
+   "gzip": 1804,
+   "gzip1": 1832,
+   "gzip9": 1804,
+   "brotli": 1484
+  }
+ ]
+}
